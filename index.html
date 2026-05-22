@@ -117,7 +117,7 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 <a href="#gold-breakout-ea-mt5" class="dropdown-item">MT5 EA</a>
 <a href="#free-gold-breakout-backtest" class="dropdown-item">Free Backtest</a>
 <a href="#asymmetric-trading-strategy-xauusd" class="dropdown-item">Asymmetric Strategy</a>
-<a href="#backtest" class="dropdown-item">Backtest</a>
+<a href="#backtest" class="dropdown-item">Results</a>
 <a href="#install" class="dropdown-item">Install Guide</a>
 <a href="#faq" class="dropdown-item">FAQ</a>
 <a href="#legal" class="dropdown-item">Legal</a>
@@ -132,8 +132,8 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 <!-- Full Mobile Menu -->
 <div id="mobileDropdown">
 <a href="#home" class="nav-link" onclick="closeMobileMenu()">Home</a>
-<a href="#strategy" class="nav-link" onclick="closeMobileMenu()">Strategy</a>
-<a href="#free" class="nav-link" onclick="closeMobileMenu()">Free Version</a>
+<a href="#strategy" class="nav-link" onclick="closeMobileMenu(); toggleFreeForm(event)">Strategy</a>
+<a href="#free" class="nav-link" onclick="closeMobileMenu(); toggleFreeForm(event)">Free Version</a>
 <a href="#pricing" class="nav-pill" onclick="closeMobileMenu()">Get Unlocked</a>
 <div class="nav-section-label">More Sections</div>
 <a href="#founder" class="nav-link" onclick="closeMobileMenu()">Founder</a>
@@ -141,7 +141,7 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 <a href="#gold-breakout-ea-mt5" class="nav-link" onclick="closeMobileMenu()">MT5 EA</a>
 <a href="#free-gold-breakout-backtest" class="nav-link" onclick="closeMobileMenu()">Free Backtest</a>
 <a href="#asymmetric-trading-strategy-xauusd" class="nav-link" onclick="closeMobileMenu()">Asymmetric Strategy</a>
-<a href="#backtest" class="nav-link" onclick="closeMobileMenu()">Backtest</a>
+<a href="#backtest" class="nav-link" onclick="closeMobileMenu()">Results</a>
 <a href="#install" class="nav-link" onclick="closeMobileMenu()">Install Guide</a>
 <a href="#faq" class="nav-link" onclick="closeMobileMenu()">FAQ</a>
 <a href="#legal" class="nav-link" onclick="closeMobileMenu()">Legal</a>
@@ -162,7 +162,7 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 </p>
 <p class="text-secondary max-w-2xl mx-auto mb-10 text-lg">GoldBreakout AI is an accelerator built for traders who understand that <strong class="text-primary">life‑changing wealth requires life‑changing volatility</strong>. It hunts multi‑day gold breakouts in both directions, embracing drawdowns as the price of unfettered upside. It doesn't need price to go up it needs gold to <strong class="text-white">move</strong>. Volatility is the fuel.</p>
 <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-<a href="#free" class="btn-primary">Try It Free</a>
+<a href="#free" class="btn-primary" onclick="toggleFreeForm(event)">Try It Free</a>
 <a href="#pricing" class="btn-outline">Get Unlocked</a>
 <a href="#strategy" class="btn-outline" style="border-color:var(--text-secondary);color:var(--text-secondary)">The Strategy</a>
 </div>
@@ -196,7 +196,7 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 <h3 class="text-xl font-semibold text-primary mb-4 accent">What's Included</h3>
 <ul class="space-y-3 text-secondary"><li>✓ Full breakout logic & trade management</li><li>✓ Backtesting only – locked to Strategy Tester</li><li>✓ Default parameters that we use ourselves</li></ul>
 <div class="mt-8 text-center">
-  <button id="freeDownloadBtn" class="btn-primary w-full sm:w-auto">Get Free EA via Email</button>
+  <button id="freeDownloadBtn" class="btn-primary w-full sm:w-auto" onclick="toggleFreeForm(event)">Get Free EA via Email</button>
   <div id="freeContactForm" class="hidden mt-6 w-full max-w-md mx-auto text-left">
       <form action="https://formspree.io/f/mkoebero" method="POST" class="card" style="padding: 1.5rem; border-color: var(--accent);">
           <p class="text-sm text-secondary mb-3">Enter your email to receive the free backtest-only EA.</p>
@@ -217,7 +217,7 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 <div class="max-w-3xl mx-auto text-secondary text-lg space-y-6">
 <p>You don't need a live account or any commitment to test this EA thoroughly. The free version is a fully‑functional backtesting tool. Run it on XAUUSD historical data inside the MetaTrader 5 Strategy Tester – that's exactly how we validate every parameter update.</p>
 <p>The backtest environment mirrors live conditions with zero financial risk. You can examine every trade, every drawdown, and every explosive run before deciding if this asymmetric approach suits your risk appetite.</p>
-<p><a href="#free" class="accent underline">Request the free EA</a> and start backtesting in minutes.</p>
+<p><a href="#free" class="accent underline" onclick="toggleFreeForm(event)">Request the free EA</a> and start backtesting in minutes.</p>
 </div>
 </section>
 
@@ -274,7 +274,7 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 <ul class="text-secondary space-y-3 mb-8 text-left"><li>✓ Live trading & full input control</li><li>✓ AI integration via Global Variables</li><li>✓ Lifetime updates & support</li></ul>
 <button id="buyNowBtn" class="btn-primary w-full">Buy Now – $1,500 USDC</button>
 <div id="contactForm" class="hidden mt-6 w-full text-left">
-<form action="https://formspree.io/f/mgodwyda" method="POST">
+<form action="https://formspree.io/f/mkoebero" method="POST">
 <input type="email" name="_replyto" placeholder="Your email address" required class="input-field mb-3">
 <textarea name="message" rows="3" placeholder="Your message or questions..." required class="input-field mb-3"></textarea>
 <label class="flex items-start mb-3 text-sm text-secondary"><input type="checkbox" name="legal_consent" required class="mr-2 mt-0.5"><span>I have read and agree to the <a href="#legal" class="accent underline">Terms & Conditions, Privacy Policy, and Disclaimer</a>. I acknowledge that by completing the purchase, I will lose my 14‑day right of withdrawal under EU law once the digital product is delivered.</span></label>
@@ -334,7 +334,7 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 <div class="card space-y-6 text-secondary text-sm">
 <div><h3 class="text-xl font-semibold text-primary mb-3">Free Backtest EA</h3>
 <ol class="list-decimal list-inside space-y-2">
-<li><button id="installDownloadBtn" class="accent underline bg-transparent border-none p-0 cursor-pointer text-base font-normal">Request free EA via email</button></li>
+<li><button id="installDownloadBtn" class="accent underline bg-transparent border-none p-0 cursor-pointer text-base font-normal" onclick="toggleInstallForm(event)">Request free EA via email</button></li>
 <li>Move to MT5/Experts folder</li>
 <li>Restart MT5, run in Strategy Tester on XAUUSD.</li>
 </ol>
@@ -384,22 +384,45 @@ document.getElementById('buyNowBtn').addEventListener('click',function(){
   this.textContent=f.classList.contains('hidden')?'Buy Now – $1,500 USDC':'Close Form';
 });
 
-// Free EA form toggle (Main Section)
-document.getElementById('freeDownloadBtn').addEventListener('click',function(){
-  const f=document.getElementById('freeContactForm');
-  f.classList.toggle('hidden');
-  this.textContent=f.classList.contains('hidden')?'Get Free EA via Email':'Close Form';
-});
+// Free EA form toggle (Main Section & Hero)
+function toggleFreeForm(e){
+  if(e) e.preventDefault();
+  const freeSection = document.getElementById('free');
+  const f = document.getElementById('freeContactForm');
+  const btn = document.getElementById('freeDownloadBtn');
+  
+  // Scroll to free section smoothly
+  if(freeSection) freeSection.scrollIntoView({behavior: 'smooth'});
+  
+  // Show the form
+  setTimeout(() => {
+    if(f.classList.contains('hidden')) {
+      f.classList.remove('hidden');
+      if(btn) btn.textContent = 'Close Form';
+    }
+  }, 600); // Wait for scroll
+}
 
 // Free EA form toggle (Install Section)
-document.getElementById('installDownloadBtn').addEventListener('click',function(){
+function toggleInstallForm(e){
+  if(e) e.preventDefault();
   const f=document.getElementById('installContactForm');
+  const btn=document.getElementById('installDownloadBtn');
   f.classList.toggle('hidden');
-  this.textContent=f.classList.contains('hidden')?'Request free EA via email':'Close Form';
-});
+  btn.textContent=f.classList.contains('hidden')?'Request free EA via email':'Close Form';
+}
 
 // Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    // Only prevent default if it's not handled by toggleFreeForm
+    if(!this.getAttribute('onclick')) {
+      e.preventDefault();
+      const t=document.querySelector(this.getAttribute('href'));
+      if(t) t.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
 
 // Mobile menu
 function closeMobileMenu(){document.getElementById('mobileDropdown').classList.remove('open');}
