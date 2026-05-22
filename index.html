@@ -23,52 +23,12 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
 body > *:not(.animated-bg){position:relative;z-index:2;}
 
 /* PULSING GRID BACKGROUND (#7) */
-.animated-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  background: #050505;
-}
-.animated-bg .grid {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(212,175,55,0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212,175,55,0.06) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-}
-.animated-bg .wave {
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at center, rgba(212,175,55,0.18) 0%, transparent 45%);
-  animation: waveMove 12s ease-in-out infinite alternate;
-  mix-blend-mode: screen;
-}
-.animated-bg .wave2 {
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at center, rgba(252,211,77,0.12) 0%, transparent 55%);
-  animation: waveMove2 18s ease-in-out infinite alternate-reverse;
-  mix-blend-mode: screen;
-}
-@keyframes waveMove {
-  0% { transform: translate(10%, 10%) scale(1); }
-  100% { transform: translate(60%, 60%) scale(1.2); }
-}
-@keyframes waveMove2 {
-  0% { transform: translate(70%, 20%) scale(1.1); }
-  100% { transform: translate(20%, 80%) scale(0.9); }
-}
+.animated-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#050505;}
+.animated-bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,0.06) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);}
+.animated-bg .wave{position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at center,rgba(212,175,55,0.18) 0%,transparent 45%);animation:waveMove 12s ease-in-out infinite alternate;mix-blend-mode:screen;}
+.animated-bg .wave2{position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at center,rgba(252,211,77,0.12) 0%,transparent 55%);animation:waveMove2 18s ease-in-out infinite alternate-reverse;mix-blend-mode:screen;}
+@keyframes waveMove{0%{transform:translate(10%,10%) scale(1);}100%{transform:translate(60%,60%) scale(1.2);}}
+@keyframes waveMove2{0%{transform:translate(70%,20%) scale(1.1);}100%{transform:translate(20%,80%) scale(0.9);}}
 
 #spotlight{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.08) 0%,rgba(0,0,0,0) 60%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:transform 0.1s ease-out;mix-blend-mode:screen;}
 .accent{color:var(--accent);}
@@ -197,177 +157,205 @@ code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;bord
 <section id="home" class="max-w-6xl mx-auto px-6 py-24 text-center">
 <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">GoldBreakoutAI – Asymmetric Gold Breakout EA for XAUUSD</h1>
 <p class="text-3xl md:text-4xl font-semibold mb-6">
-<span class="text-gradient" id="hero-headline">Explosive Asymmetric Returns</span><br>
-<span class="accent" id="hero-sub">Powered by Gold Volatility</span>
+<span class="text-gradient">Explosive Asymmetric Returns</span><br>
+<span class="accent">Powered by Gold Volatility</span>
 </p>
-<p class="text-secondary max-w-2xl mx-auto mb-10 text-lg" id="hero-p">GoldBreakout AI is an accelerator built for traders who understand that <strong class="text-primary">life‑changing wealth requires life‑changing volatility</strong>. It hunts multi‑day gold breakouts in both directions, embracing drawdowns as the price of unfettered upside. It doesn't need price to go up it needs gold to <strong class="text-white">move</strong>. Volatility is the fuel.</p>
+<p class="text-secondary max-w-2xl mx-auto mb-10 text-lg">GoldBreakout AI is an accelerator built for traders who understand that <strong class="text-primary">life‑changing wealth requires life‑changing volatility</strong>. It hunts multi‑day gold breakouts in both directions, embracing drawdowns as the price of unfettered upside. It doesn't need price to go up it needs gold to <strong class="text-white">move</strong>. Volatility is the fuel.</p>
 <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
 <a href="#free" class="btn-primary">Try It Free</a>
 <a href="#pricing" class="btn-outline">Get Unlocked</a>
 <a href="#strategy" class="btn-outline" style="border-color:var(--text-secondary);color:var(--text-secondary)">The Strategy</a>
 </div>
 <div class="flex justify-center mt-8">
-  <img id="strategyImg" src="https://github.com/loktari/goldbreakout/blob/main/logo.png?raw=true" alt="GoldBreakoutAI Logo" class="max-w-xs w-full h-auto" style="filter: drop-shadow(0 0 35px rgba(212,175,55,0.5));" loading="lazy">
+  <img src="https://github.com/loktari/goldbreakout/blob/main/logo.png?raw=true" alt="GoldBreakoutAI Logo" class="max-w-xs w-full h-auto" style="filter: drop-shadow(0 0 35px rgba(212,175,55,0.5));" loading="lazy">
 </div>
 </section>
 
 <section id="strategy" class="py-24 px-6 max-w-4xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient" id="strategy-heading">TL;DR – This Is Not a Savings Account</h2>
+<h2 class="text-4xl font-bold mb-12 text-center text-gradient">TL;DR – This Is Not a Savings Account</h2>
 <div class="space-y-6 text-secondary text-lg leading-relaxed">
-<p id="strategy-p1"><strong class="text-primary">Traditional money management teaches you to protect capital first.</strong> That's great if you already have wealth to protect. But if you're starting from zero, you need a different engine—one that risks a little to capture a lot.</p>
-<p id="strategy-p2">GoldBreakout AI is that engine. It enters on daily breakouts of XAUUSD with a deliberate asymmetric risk profile:<br><span class="accent font-semibold">Frequent breakeven / small wins. Rare, violent wins. Rare calculated losses. The result is exponential growth.</span></p>
-<p id="strategy-p3">You will experience drawdown. You will experience losing streaks. You will also, in the right conditions, see account growth that is impossible with traditional money management.</p>
+<p><strong class="text-primary">Traditional money management teaches you to protect capital first.</strong> That's great if you already have wealth to protect. But if you're starting from zero, you need a different engine—one that risks a little to capture a lot.</p>
+<p>GoldBreakout AI is that engine. It enters on daily breakouts of XAUUSD with a deliberate asymmetric risk profile:<br><span class="accent font-semibold">Frequent breakeven / small wins. Rare, violent wins. Rare calculated losses. The result is exponential growth.</span></p>
+<p>You will experience drawdown. You will experience losing streaks. You will also, in the right conditions, see account growth that is impossible with traditional money management.</p>
 </div>
 </section>
 
 <section id="asymmetric-trading-strategy-xauusd" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] reveal">
 <h2 class="text-4xl font-bold mb-8 text-center text-gradient">Asymmetric Trading Strategy XAUUSD</h2>
 <div class="max-w-3xl mx-auto text-secondary text-lg space-y-6">
-<p id="asym-strategy-p1">This EA executes a pure asymmetric breakout strategy on gold. It places bets when volatility expands beyond key levels – both long and short. By design, it sacrifices frequent small wins for the occasional monster run that can transform an account.</p>
-<p id="asym-strategy-p2">Unlike conventional systems that try to eke out a 55% win rate, GoldBreakoutAI thrives on the mathematical edge of positive skew. Most trades hit breakeven or small targets, but a handful capture 5000+ point moves. That's the asymmetry.</p>
-<p id="asym-strategy-p3">Every parameter is backed by extensive backtesting. The free version lets you verify this for yourself. Volatility is the fuel, and gold rarely sleeps.</p>
+<p>This EA executes a pure asymmetric breakout strategy on gold. It places bets when volatility expands beyond key levels – both long and short. By design, it sacrifices frequent small wins for the occasional monster run that can transform an account.</p>
+<p>Unlike conventional systems that try to eke out a 55% win rate, GoldBreakoutAI thrives on the mathematical edge of positive skew. Most trades hit breakeven or small targets, but a handful capture 5000+ point moves. That's the asymmetry.</p>
+<p>Every parameter is backed by extensive backtesting. The free version lets you verify this for yourself. Volatility is the fuel, and gold rarely sleeps.</p>
 </div>
 </section>
 
 <section id="free" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-8 text-gradient" id="free-heading">Free Backtest‑Only Version</h2>
-<p class="text-secondary max-w-2xl mx-auto mb-10 text-lg" id="free-p">The core engine is completely free and fully functional inside the MT5 Strategy Tester. No live trading. No registration. No expiry.</p>
+<h2 class="text-4xl font-bold mb-8 text-gradient">Free Backtest‑Only Version</h2>
+<p class="text-secondary max-w-2xl mx-auto mb-10 text-lg">The core engine is completely free and fully functional inside the MT5 Strategy Tester. No live trading. No registration. No expiry.</p>
 <div class="card max-w-2xl mx-auto text-left">
-<h3 class="text-xl font-semibold text-primary mb-4 accent" id="free-sub">What's Included</h3>
-<ul class="space-y-3 text-secondary"><li id="free-li1">✓ Full breakout logic & trade management</li><li id="free-li2">✓ Backtesting only – locked to Strategy Tester</li><li id="free-li3">✓ Default parameters that we use ourselves</li></ul>
-<div class="mt-8 text-center"><a id="freeDownloadBtn" href="https://github.com/loktari/goldbreakout/raw/refs/heads/main/GoldBreakoutAI_Free.ex5" target="_blank" class="btn-primary" download>Download Free EA</a><p class="text-xs text-secondary mt-2"><code>GoldBreakoutAI_Free.ex5</code></p></div>
+<h3 class="text-xl font-semibold text-primary mb-4 accent">What's Included</h3>
+<ul class="space-y-3 text-secondary"><li>✓ Full breakout logic & trade management</li><li>✓ Backtesting only – locked to Strategy Tester</li><li>✓ Default parameters that we use ourselves</li></ul>
+<div class="mt-8 text-center">
+  <button id="freeDownloadBtn" class="btn-primary w-full sm:w-auto">Get Free EA via Email</button>
+  <div id="freeContactForm" class="hidden mt-6 w-full max-w-md mx-auto text-left">
+      <form action="https://formspree.io/f/mkoebero" method="POST" class="card" style="padding: 1.5rem; border-color: var(--accent);">
+          <p class="text-sm text-secondary mb-3">Enter your email to receive the free backtest-only EA.</p>
+          <input type="email" name="_replyto" placeholder="your@email.com" required class="input-field mb-3">
+          <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request">
+          <input type="hidden" name="message" value="Please send me the free backtest EA.">
+          <button type="submit" class="btn-primary w-full">Send Request</button>
+      </form>
+      <p class="text-xs text-secondary mt-3 text-center italic">I will get back to you within 24 hours with the free EA download link in your email.</p>
+  </div>
+  <p class="text-xs text-secondary mt-2"><code>GoldBreakoutAI_Free.ex5</code></p>
+</div>
 </div>
 </section>
 
 <section id="free-gold-breakout-backtest" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
 <h2 class="text-4xl font-bold mb-8 text-gradient">Free Gold Breakout Backtest</h2>
 <div class="max-w-3xl mx-auto text-secondary text-lg space-y-6">
-<p id="free-backtest-p1">You don't need a live account or any commitment to test this EA thoroughly. The free version is a fully‑functional backtesting tool. Run it on XAUUSD historical data inside the MetaTrader 5 Strategy Tester – that's exactly how we validate every parameter update.</p>
-<p id="free-backtest-p2">The backtest environment mirrors live conditions with zero financial risk. You can examine every trade, every drawdown, and every explosive run before deciding if this asymmetric approach suits your risk appetite.</p>
-<p id="free-backtest-p3"><a href="#free" class="accent underline">Download the free EA</a> and start backtesting in minutes.</p>
+<p>You don't need a live account or any commitment to test this EA thoroughly. The free version is a fully‑functional backtesting tool. Run it on XAUUSD historical data inside the MetaTrader 5 Strategy Tester – that's exactly how we validate every parameter update.</p>
+<p>The backtest environment mirrors live conditions with zero financial risk. You can examine every trade, every drawdown, and every explosive run before deciding if this asymmetric approach suits your risk appetite.</p>
+<p><a href="#free" class="accent underline">Request the free EA</a> and start backtesting in minutes.</p>
 </div>
 </section>
 
 <section id="founder" class="py-24 px-6 max-w-4xl mx-auto border-t border-[var(--card-border)] reveal">
 <div class="founder-note rounded-2xl p-8 md:p-12">
-<h2 class="text-4xl font-bold mb-8 text-gradient text-center" id="founder-heading">A Personal Note from the Founder</h2>
+<h2 class="text-4xl font-bold mb-8 text-gradient text-center">A Personal Note from the Founder</h2>
 <div class="space-y-6 text-secondary leading-relaxed text-lg">
-<p id="founder-p1">My nickname is Lok, I'm from a country where jobs don't pay well. The system pushes bright, hard‑working people to emigrate. I stayed. I believe financial markets—approached with mathematical rigor—can be a solution for this.</p>
-<p id="founder-p2">This EA was built out of necessity. I needed a capital weapon that could generate asymmetric returns: risking small to capture large. I can't afford to win 51% of the time by tiny percentages. I need the big runners – the 5,000, 10,000, 20,000, ‑point surges, <strong class="text-primary">up or down</strong>.</p>
-<p id="founder-p3">I sell this EA to accelerate my own capital growth and to fund my next AI creation. When you buy it, you're not just buying a tool—you're betting on a creator who is still climbing, just like you. A website without marketing is just a dead zone so I will be marketing myself and my creations on Youtube and Social Media. Stay tuned.</p>
-<div class="pt-4 border-t border-[var(--card-border)] text-right"><span class="signature" id="founder-sign">— Lok</span></div>
+<p>My nickname is Lok, I'm from a country where jobs don't pay well. The system pushes bright, hard‑working people to emigrate. I stayed. I believe financial markets—approached with mathematical rigor—can be a solution for this.</p>
+<p>This EA was built out of necessity. I needed a capital weapon that could generate asymmetric returns: risking small to capture large. I can't afford to win 51% of the time by tiny percentages. I need the big runners – the 5,000, 10,000, 20,000, ‑point surges, <strong class="text-primary">up or down</strong>.</p>
+<p>I sell this EA to accelerate my own capital growth and to fund my next AI creation. When you buy it, you're not just buying a tool—you're betting on a creator who is still climbing, just like you. A website without marketing is just a dead zone so I will be marketing myself and my creations on Youtube and Social Media. Stay tuned.</p>
+<div class="pt-4 border-t border-[var(--card-border)] text-right"><span class="signature">— Lok</span></div>
 </div>
 </div>
 </section>
 
 <section id="features" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-12 text-gradient" id="features-heading">Core Features</h2>
+<h2 class="text-4xl font-bold mb-12 text-gradient">Core Features</h2>
 <div class="inline-block rounded-2xl overflow-hidden border border-[var(--card-border)]" style="box-shadow:0 0 80px -20px rgba(212,175,55,0.3);"><img src="https://raw.githubusercontent.com/loktari/goldbreakout/main/core.png" alt="Core Features" class="w-full max-w-4xl h-auto" loading="lazy"></div>
 </section>
 
 <section id="gold-breakout-ea-mt5" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] reveal">
 <h2 class="text-4xl font-bold mb-8 text-center text-gradient">Gold Breakout EA MT5</h2>
 <div class="max-w-3xl mx-auto text-secondary text-lg space-y-6">
-<p id="mt5-ea-p1">GoldBreakoutAI is built exclusively for MetaTrader 5, taking full advantage of its advanced backtesting engine, multi‑threaded optimization, and robust execution. The EA runs natively as an .ex5 file – no DLLs, no external dependencies.</p>
-<p id="mt5-ea-p2">Whether you're running it on a local machine or a VPS, the EA is optimised for low latency and reliable 24/5 operation. The free version locks to the Strategy Tester, while the Lifetime license unlocks live trading on any MT5 account (hedging or netting).</p>
-<p id="mt5-ea-p3">Installation is simple: drop the file into the Experts folder, restart MT5, and you're ready. Full documentation is provided with the Lifetime license.</p>
+<p>GoldBreakoutAI is built exclusively for MetaTrader 5, taking full advantage of its advanced backtesting engine, multi‑threaded optimization, and robust execution. The EA runs natively as an .ex5 file – no DLLs, no external dependencies.</p>
+<p>Whether you're running it on a local machine or a VPS, the EA is optimised for low latency and reliable 24/5 operation. The free version locks to the Strategy Tester, while the Lifetime license unlocks live trading on any MT5 account (hedging or netting).</p>
+<p>Installation is simple: drop the file into the Experts folder, restart MT5, and you're ready. Full documentation is provided with the Lifetime license.</p>
 </div>
 </section>
 
 <section class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient" id="risk-heading">Risk Managed, Not Eliminated</h2>
+<h2 class="text-4xl font-bold mb-12 text-center text-gradient">Risk Managed, Not Eliminated</h2>
 <div class="grid md:grid-cols-2 gap-8">
-<div class="card"><h3 class="text-2xl font-bold text-primary mb-4" id="risk1-title">Equity Floor</h3><p class="text-secondary" id="risk1-desc">Hard stop‑loss for your entire account. Protects against catastrophic drawdowns.</p></div>
-<div class="card"><h3 class="text-2xl font-bold text-primary mb-4" id="risk2-title">Order Slicing</h3><p class="text-secondary" id="risk2-desc">Large positions split automatically for smooth execution.</p></div>
+<div class="card"><h3 class="text-2xl font-bold text-primary mb-4">Equity Floor</h3><p class="text-secondary">Hard stop‑loss for your entire account. Protects against catastrophic drawdowns.</p></div>
+<div class="card"><h3 class="text-2xl font-bold text-primary mb-4">Order Slicing</h3><p class="text-secondary">Large positions split automatically for smooth execution.</p></div>
 </div>
 </section>
 
 <section id="backtest" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-6 text-gradient" id="backtest-heading">Real Backtest Results</h2>
-<p class="text-secondary mb-12 max-w-2xl mx-auto" id="backtest-p">Default parameters on XAUUSD. Notice the steep climbs and visible drawdowns – that's the asymmetry.</p>
+<h2 class="text-4xl font-bold mb-6 text-gradient">Real Backtest Results</h2>
+<p class="text-secondary mb-12 max-w-2xl mx-auto">Default parameters on XAUUSD. Notice the steep climbs and visible drawdowns – that's the asymmetry.</p>
 <div class="grid md:grid-cols-2 gap-8">
-<div class="card p-4"><a href="https://github.com/loktari/goldbreakout/blob/main/backtest1.png?raw=true" target="_blank"><img id="backtest1Img" src="https://github.com/loktari/goldbreakout/blob/main/backtest1.png?raw=true" alt="Backtest 1" class="w-full h-auto rounded-lg" loading="lazy"></a><p class="text-xs text-secondary mt-3" id="backtest-cap1">Backtest results</p></div>
-<div class="card p-4"><a href="https://github.com/loktari/goldbreakout/blob/main/backtest2.png?raw=true" target="_blank"><img id="backtest2Img" src="https://github.com/loktari/goldbreakout/blob/main/backtest2.png?raw=true" alt="Backtest 2" class="w-full h-auto rounded-lg" loading="lazy"></a><p class="text-xs text-secondary mt-3" id="backtest-cap2">Balance/Equity curve – multi‑year run.</p></div>
+<div class="card p-4"><a href="https://github.com/loktari/goldbreakout/blob/main/backtest1.png?raw=true" target="_blank"><img src="https://github.com/loktari/goldbreakout/blob/main/backtest1.png?raw=true" alt="Backtest 1" class="w-full h-auto rounded-lg" loading="lazy"></a><p class="text-xs text-secondary mt-3">Backtest results</p></div>
+<div class="card p-4"><a href="https://github.com/loktari/goldbreakout/blob/main/backtest2.png?raw=true" target="_blank"><img src="https://github.com/loktari/goldbreakout/blob/main/backtest2.png?raw=true" alt="Backtest 2" class="w-full h-auto rounded-lg" loading="lazy"></a><p class="text-xs text-secondary mt-3">Balance/Equity curve – multi‑year run.</p></div>
 </div>
 </section>
 
 <section id="pricing" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-6 text-gradient" id="pricing-heading">Get the Unlocked Accelerator</h2>
+<h2 class="text-4xl font-bold mb-6 text-gradient">Get the Unlocked Accelerator</h2>
 <div class="max-w-md mx-auto">
 <div class="card" style="border-color:var(--accent);box-shadow:0 0 60px -10px rgba(212,175,55,0.4);">
 <div class="text-xs text-secondary uppercase tracking-widest mb-2">Lifetime License</div>
-<h3 class="text-3xl font-bold text-primary mb-4" id="pricing-title">The Gold Edition</h3>
-<p class="text-6xl font-bold text-gradient mb-6" id="pricing-amount">$1,500</p>
-<ul class="text-secondary space-y-3 mb-8 text-left"><li id="pricing-li1">✓ Live trading & full input control</li><li id="pricing-li2">✓ AI integration via Global Variables</li><li id="pricing-li3">✓ Lifetime updates & support</li></ul>
+<h3 class="text-3xl font-bold text-primary mb-4">The Gold Edition</h3>
+<p class="text-6xl font-bold text-gradient mb-6">$1,500</p>
+<ul class="text-secondary space-y-3 mb-8 text-left"><li>✓ Live trading & full input control</li><li>✓ AI integration via Global Variables</li><li>✓ Lifetime updates & support</li></ul>
 <button id="buyNowBtn" class="btn-primary w-full">Buy Now – $1,500 USDC</button>
 <div id="contactForm" class="hidden mt-6 w-full text-left">
 <form action="https://formspree.io/f/mgodwyda" method="POST">
 <input type="email" name="_replyto" placeholder="Your email address" required class="input-field mb-3">
 <textarea name="message" rows="3" placeholder="Your message or questions..." required class="input-field mb-3"></textarea>
-<label class="flex items-start mb-3 text-sm text-secondary"><input type="checkbox" name="legal_consent" required class="mr-2 mt-0.5"><span id="pricing-legal">I have read and agree to the <a href="#legal" class="accent underline">Terms & Conditions, Privacy Policy, and Disclaimer</a>. I acknowledge that by completing the purchase, I will lose my 14‑day right of withdrawal under EU law once the digital product is delivered.</span></label>
+<label class="flex items-start mb-3 text-sm text-secondary"><input type="checkbox" name="legal_consent" required class="mr-2 mt-0.5"><span>I have read and agree to the <a href="#legal" class="accent underline">Terms & Conditions, Privacy Policy, and Disclaimer</a>. I acknowledge that by completing the purchase, I will lose my 14‑day right of withdrawal under EU law once the digital product is delivered.</span></label>
 <input type="hidden" name="_subject" value="GoldBreakout AI Purchase Inquiry">
 <button type="submit" class="btn-primary w-full">Send Inquiry</button>
 </form>
+<p class="text-xs text-secondary mt-3 text-center italic">I will get back to you within 24 hours with payment instructions and the unlocked EA.</p>
 </div>
 </div>
 </div>
 </section>
 
 <section id="faq" class="py-24 px-6 max-w-3xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient" id="faq-heading">Frequently Asked Questions</h2>
+<h2 class="text-4xl font-bold mb-12 text-center text-gradient">Frequently Asked Questions</h2>
 <div class="space-y-4">
-<details class="card" style="padding:0;"><summary><span id="faq-q1">Why is the free version backtest‑only?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm" id="faq-a1">So you can thoroughly evaluate the strategy with zero risk. The free EA is identical to the paid one in logic, but hard‑coded to refuse live orders. You can test every scenario in the MT5 Strategy Tester before deciding to upgrade.</p></div></details>
-<details class="card" style="padding:0;"><summary><span id="faq-q2">Can I run the free EA on a demo account?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm" id="faq-a2">No – the free version will not trade on any live chart, demo or real. It is designed exclusively for the Strategy Tester.</p></div></details>
-<details class="card" style="padding:0;"><summary><span id="faq-q3">What's the difference between Free and Lifetime?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm" id="faq-a3">The free version has all trading features but is restricted to backtesting and parameters are locked. Lifetime unlocks live trading, full input customization, and the Global Variable interface for AI integration.</p></div></details>
-<details class="card" style="padding:0;"><summary><span id="faq-q4">Can I use my own AI agent?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm" id="faq-a4">Yes – with Lifetime, the EA exposes a real‑time parameter bridge via Global Variables. You (or your AI) can push new values for trailing stop, breakeven, offset, etc. Full documentation is provided after purchase.</p></div></details>
-<details class="card" style="padding:0;"><summary><span id="faq-q5">What is your refund policy?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm" id="faq-a5">All sales are final. Please test the free version thoroughly in the Strategy Tester before upgrading.</p></div></details>
+<details class="card" style="padding:0;"><summary><span>Why is the free version backtest‑only?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">So you can thoroughly evaluate the strategy with zero risk. The free EA is identical to the paid one in logic, but hard‑coded to refuse live orders. You can test every scenario in the MT5 Strategy Tester before deciding to upgrade.</p></div></details>
+<details class="card" style="padding:0;"><summary><span>Can I run the free EA on a demo account?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">No – the free version will not trade on any live chart, demo or real. It is designed exclusively for the Strategy Tester.</p></div></details>
+<details class="card" style="padding:0;"><summary><span>What's the difference between Free and Lifetime?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">The free version has all trading features but is restricted to backtesting and parameters are locked. Lifetime unlocks live trading, full input customization, and the Global Variable interface for AI integration.</p></div></details>
+<details class="card" style="padding:0;"><summary><span>Can I use my own AI agent?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">Yes – with Lifetime, the EA exposes a real‑time parameter bridge via Global Variables. You (or your AI) can push new values for trailing stop, breakeven, offset, etc. Full documentation is provided after purchase.</p></div></details>
+<details class="card" style="padding:0;"><summary><span>What is your refund policy?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">All sales are final. Please test the free version thoroughly in the Strategy Tester before upgrading.</p></div></details>
 </div>
 </section>
 
 <section id="legal" class="py-24 px-6 max-w-4xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient" id="legal-heading">Legal & Compliance</h2>
+<h2 class="text-4xl font-bold mb-12 text-center text-gradient">Legal & Compliance</h2>
 <div class="space-y-4 text-secondary text-sm">
-<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary" id="legal-discl-title">Disclaimer</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
-<p id="legal-discl-1"><strong class="text-primary">GoldBreakout AI is a software tool, not an investment advisor.</strong></p>
-<p id="legal-discl-2">The content on this website is for informational purposes only and does not constitute financial, investment, tax, or legal advice. No representation is being made that any account will or is likely to achieve profits or losses similar to those discussed or shown in backtests. <strong class="text-primary">Past performance is not indicative of future results.</strong></p>
-<p id="legal-discl-3">Trading foreign exchange on margin involves a high degree of risk and may not be suitable for all investors. You could lose all of your capital. You should consider your financial situation, risk tolerance, and experience before using any automated trading software.</p>
-<p id="legal-discl-4">GoldBreakout AI is provided "as‑is" without any warranty of any kind, either express or implied, including but not limited to the implied warranties of merchantability or fitness for a particular purpose. The developer assumes no responsibility or liability for any trading losses, data inaccuracies, or any other damages arising from the use of this software. You assume full responsibility for all trading decisions and outcomes.</p>
-<p id="legal-discl-5">The "Free Backtest‑Only Version" is strictly limited to the Strategy Tester and will not execute live trades.</p>
+<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary">Disclaimer</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
+<p><strong class="text-primary">GoldBreakout AI is a software tool, not an investment advisor.</strong></p>
+<p>The content on this website is for informational purposes only and does not constitute financial, investment, tax, or legal advice. No representation is being made that any account will or is likely to achieve profits or losses similar to those discussed or shown in backtests. <strong class="text-primary">Past performance is not indicative of future results.</strong></p>
+<p>Trading foreign exchange on margin involves a high degree of risk and may not be suitable for all investors. You could lose all of your capital. You should consider your financial situation, risk tolerance, and experience before using any automated trading software.</p>
+<p>GoldBreakout AI is provided "as‑is" without any warranty of any kind, either express or implied, including but not limited to the implied warranties of merchantability or fitness for a particular purpose. The developer assumes no responsibility or liability for any trading losses, data inaccuracies, or any other damages arising from the use of this software. You assume full responsibility for all trading decisions and outcomes.</p>
+<p>The "Free Backtest‑Only Version" is strictly limited to the Strategy Tester and will not execute live trades.</p>
 </div></details>
-<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary" id="legal-pp-title">Privacy Policy</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
-<p id="legal-pp-1">GoldBreakout AI ("we," "us," "our") is committed to protecting your privacy. This Privacy Policy explains how we handle the personal information you provide through our website.</p>
-<p id="legal-pp-2"><strong>Data Collection:</strong> When you submit the contact form on our "Buy Now" page, we collect your email address and any message you choose to send. This data is transmitted via <a href="https://formspree.io" class="accent underline" target="_blank">Formspree</a> (a third‑party service) and forwarded to us.</p>
-<p id="legal-pp-3"><strong>Purpose:</strong> We use your email address solely to respond to your inquiry, provide payment instructions, and deliver the purchased software. We do not use it for marketing or promotional communications without your explicit consent.</p>
-<p id="legal-pp-4"><strong>Storage and Processing:</strong> Your data is hosted on Formspree's servers in the United States. Formspree's privacy practices can be found <a href="https://formspree.io/legal/privacy-policy/" class="accent underline" target="_blank">here</a>.</p>
-<p id="legal-pp-5"><strong>Your Rights (GDPR):</strong> If you are a resident of the European Union, you have the right to access, rectify, or erase your personal data. To exercise these rights, please contact us at <a href="mailto:lordkahmah@gmail.com" class="accent underline">lordkahmah@gmail.com</a> or simply reply to any communication we send you. We will process your request within 30 days.</p>
-<p id="legal-pp-6"><strong>Consent:</strong> By submitting the contact form and checking the consent box, you agree to the collection and processing of your data as described in this policy.</p>
-<p id="legal-pp-7">We do not sell, share, or rent your personal information to anyone else.</p>
+<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary">Privacy Policy</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
+<p>GoldBreakout AI ("we," "us," "our") is committed to protecting your privacy. This Privacy Policy explains how we handle the personal information you provide through our website.</p>
+<p><strong>Data Collection:</strong> When you submit the contact form on our "Buy Now" page, we collect your email address and any message you choose to send. This data is transmitted via <a href="https://formspree.io" class="accent underline" target="_blank">Formspree</a> (a third‑party service) and forwarded to us.</p>
+<p><strong>Purpose:</strong> We use your email address solely to respond to your inquiry, provide payment instructions, and deliver the purchased software. We do not use it for marketing or promotional communications without your explicit consent.</p>
+<p><strong>Storage and Processing:</strong> Your data is hosted on Formspree's servers in the United States. Formspree's privacy practices can be found <a href="https://formspree.io/legal/privacy-policy/" class="accent underline" target="_blank">here</a>.</p>
+<p><strong>Your Rights (GDPR):</strong> If you are a resident of the European Union, you have the right to access, rectify, or erase your personal data. To exercise these rights, please contact us at <a href="mailto:lordkahmah@gmail.com" class="accent underline">lordkahmah@gmail.com</a> or simply reply to any communication we send you. We will process your request within 30 days.</p>
+<p><strong>Consent:</strong> By submitting the contact form and checking the consent box, you agree to the collection and processing of your data as described in this policy.</p>
+<p>We do not sell, share, or rent your personal information to anyone else.</p>
 </div></details>
-<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary" id="legal-tos-title">Terms and Conditions</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
-<p id="legal-tos-1">By downloading, purchasing, or using GoldBreakout AI (the "Software"), you agree to be bound by these Terms and Conditions. If you do not agree, do not use the Software.</p>
-<p id="legal-tos-2"><strong>License:</strong> Upon purchase, you are granted a non‑exclusive, non‑transferable, lifetime license to use the Software on one personal trading account (or unlimited accounts, depending on the product you purchased). You may not sublicense, resell, lease, or redistribute the Software without prior written permission.</p>
-<p id="legal-tos-3"><strong>Intellectual Property:</strong> All code, documentation, algorithms, and associated materials are the exclusive property of GoldBreakout AI. You may not decompile, reverse‑engineer, or attempt to extract the source code from the compiled executable files.</p>
-<p id="legal-tos-4"><strong>Refund Policy:</strong> All sales are final. We do not offer refunds. Please use the free backtest‑only version to thoroughly evaluate the Software before purchase.</p>
-<p id="legal-tos-5"><strong>Withdrawal Right (EU consumers):</strong> Under EU consumer law, you have a right to withdraw from a distance contract within 14 days. However, because the Software consists of digital content that is delivered immediately after purchase, you will lose that right once the files are made available to you. By checking the consent box on the order form, you explicitly acknowledge and agree to the immediate delivery of the digital content and the consequent loss of your withdrawal right.</p>
-<p id="legal-tos-6"><strong>Limitation of Liability:</strong> In no event will GoldBreakout AI or its developer be liable for any direct, indirect, incidental, special, or consequential damages arising out of or in connection with the use or performance of the Software, including but not limited to trading losses, loss of profit, or data corruption. This limitation applies even if we have been advised of the possibility of such damages.</p>
-<p id="legal-tos-7"><strong>Governing Law:</strong> These Terms shall be governed by and construed in accordance with the laws of the European Union. Any dispute arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the courts of the user's domicile within the European Union.</p>
+<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary">Terms and Conditions</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
+<p>By downloading, purchasing, or using GoldBreakout AI (the "Software"), you agree to be bound by these Terms and Conditions. If you do not agree, do not use the Software.</p>
+<p><strong>License:</strong> Upon purchase, you are granted a non‑exclusive, non‑transferable, lifetime license to use the Software on one personal trading account (or unlimited accounts, depending on the product you purchased). You may not sublicense, resell, lease, or redistribute the Software without prior written permission.</p>
+<p><strong>Intellectual Property:</strong> All code, documentation, algorithms, and associated materials are the exclusive property of GoldBreakout AI. You may not decompile, reverse‑engineer, or attempt to extract the source code from the compiled executable files.</p>
+<p><strong>Refund Policy:</strong> All sales are final. We do not offer refunds. Please use the free backtest‑only version to thoroughly evaluate the Software before purchase.</p>
+<p><strong>Withdrawal Right (EU consumers):</strong> Under EU consumer law, you have a right to withdraw from a distance contract within 14 days. However, because the Software consists of digital content that is delivered immediately after purchase, you will lose that right once the files are made available to you. By checking the consent box on the order form, you explicitly acknowledge and agree to the immediate delivery of the digital content and the consequent loss of your withdrawal right.</p>
+<p><strong>Limitation of Liability:</strong> In no event will GoldBreakout AI or its developer be liable for any direct, indirect, incidental, special, or consequential damages arising out of or in connection with the use or performance of the Software, including but not limited to trading losses, loss of profit, or data corruption. This limitation applies even if we have been advised of the possibility of such damages.</p>
+<p><strong>Governing Law:</strong> These Terms shall be governed by and construed in accordance with the laws of the European Union. Any dispute arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the courts of the user's domicile within the European Union.</p>
 </div></details>
 </div>
 </section>
 
 <section id="install" class="py-24 px-6 max-w-3xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient" id="install-heading">Install Guide</h2>
+<h2 class="text-4xl font-bold mb-12 text-center text-gradient">Install Guide</h2>
 <div class="card space-y-6 text-secondary text-sm">
-<div><h3 class="text-xl font-semibold text-primary mb-3" id="install-sub1">Free Backtest EA</h3>
-<ol class="list-decimal list-inside space-y-2"><li><a id="installDownloadBtn" href="https://github.com/loktari/goldbreakout/raw/refs/heads/main/GoldBreakoutAI_Free.ex5" target="_blank" class="accent underline" download>Download free EA</a></li><li id="install-li1">Move to MT5/Experts folder</li><li id="install-li2">Restart MT5, run in Strategy Tester on XAUUSD.</li></ol>
+<div><h3 class="text-xl font-semibold text-primary mb-3">Free Backtest EA</h3>
+<ol class="list-decimal list-inside space-y-2">
+<li><button id="installDownloadBtn" class="accent underline bg-transparent border-none p-0 cursor-pointer text-base font-normal">Request free EA via email</button></li>
+<li>Move to MT5/Experts folder</li>
+<li>Restart MT5, run in Strategy Tester on XAUUSD.</li>
+</ol>
+<div id="installContactForm" class="hidden mt-4 w-full text-left">
+    <form action="https://formspree.io/f/mkoebero" method="POST" class="card" style="padding: 1.5rem; border-color: var(--accent);">
+        <p class="text-sm text-secondary mb-3">Enter your email to receive the free backtest-only EA.</p>
+        <input type="email" name="_replyto" placeholder="your@email.com" required class="input-field mb-3">
+        <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request (Install Guide)">
+        <input type="hidden" name="message" value="Please send me the free backtest EA.">
+        <button type="submit" class="btn-primary w-full">Send Request</button>
+    </form>
+    <p class="text-xs text-secondary mt-3 italic">I will get back to you within 24 hours with the free EA download link in your email.</p>
+</div>
 <p class="mt-3 text-sm" id="install-note">Note: The free EA will <strong>not</strong> work on a live chart – it's exclusively for backtesting.</p></div>
-<div><h3 class="text-xl font-semibold text-primary mb-3" id="install-sub2">After Purchase</h3><p id="install-p">You'll receive the unlocked EA (<code>GoldBreakoutAI_Lifetime.ex5</code>) plus full documentation. Drag onto XAUUSD chart, enable Algo Trading.</p></div>
+<div><h3 class="text-xl font-semibold text-primary mb-3">After Purchase</h3><p>You'll receive the unlocked EA (<code>GoldBreakoutAI_Lifetime.ex5</code>) plus full documentation. Drag onto XAUUSD chart, enable Algo Trading.</p></div>
 </div>
 </section>
 
 <footer class="py-12 px-6 border-t border-[var(--card-border)] text-center text-sm" style="background:var(--footer-bg);color:var(--text-secondary);">
-<p class="mb-2" id="footer-copy">© 2025 GoldBreakout AI. All rights reserved.</p>
-<p class="max-w-2xl mx-auto opacity-75" id="footer-risk">Risk warning: Trading forex on margin carries a high level of risk.</p>
+<p class="mb-2">© 2025 GoldBreakout AI. All rights reserved.</p>
+<p class="max-w-2xl mx-auto opacity-75">Risk warning: Trading forex on margin carries a high level of risk.</p>
 <p class="mt-2"><a href="#legal" class="accent underline">Legal & Compliance</a></p>
 </footer>
 </main>
@@ -388,10 +376,31 @@ document.querySelectorAll('details').forEach(d=>{const c=d.querySelector('.conte
 const hero=document.getElementById('home');
 const stickyObs=new IntersectionObserver(e=>{e.forEach(x=>{document.getElementById('stickyMobileCTA').classList.toggle('show',!x.isIntersecting);});},{threshold:0});
 stickyObs.observe(hero);
-// Buy form
-document.getElementById('buyNowBtn').addEventListener('click',function(){const f=document.getElementById('contactForm');f.classList.toggle('hidden');this.textContent=f.classList.contains('hidden')?'Buy Now – $1,500 USDC':'Close Form';});
+
+// Buy form toggle
+document.getElementById('buyNowBtn').addEventListener('click',function(){
+  const f=document.getElementById('contactForm');
+  f.classList.toggle('hidden');
+  this.textContent=f.classList.contains('hidden')?'Buy Now – $1,500 USDC':'Close Form';
+});
+
+// Free EA form toggle (Main Section)
+document.getElementById('freeDownloadBtn').addEventListener('click',function(){
+  const f=document.getElementById('freeContactForm');
+  f.classList.toggle('hidden');
+  this.textContent=f.classList.contains('hidden')?'Get Free EA via Email':'Close Form';
+});
+
+// Free EA form toggle (Install Section)
+document.getElementById('installDownloadBtn').addEventListener('click',function(){
+  const f=document.getElementById('installContactForm');
+  f.classList.toggle('hidden');
+  this.textContent=f.classList.contains('hidden')?'Request free EA via email':'Close Form';
+});
+
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});});});
+
 // Mobile menu
 function closeMobileMenu(){document.getElementById('mobileDropdown').classList.remove('open');}
 document.addEventListener('click',function(e){
