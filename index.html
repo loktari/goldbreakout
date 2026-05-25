@@ -14,6 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://github.com/loktari/goldbreakout/blob/main/logo.png?raw=true">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GoldBreakoutAI","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","description":"Asymmetric gold breakout Expert Advisor for XAUUSD.","offers":{"@type":"Offer","price":"1500","priceCurrency":"USD"},"author":{"@type":"Person","name":"Lok"}}</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5TNJQ2NKN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-K5TNJQ2NKN');
+</script>
+
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
@@ -376,63 +386,98 @@ const hero=document.getElementById('home');
 const stickyObs=new IntersectionObserver(e=>{e.forEach(x=>{document.getElementById('stickyMobileCTA').classList.toggle('show',!x.isIntersecting);});},{threshold:0});
 stickyObs.observe(hero);
 
-// Buy form toggle
-document.getElementById('buyNowBtn').addEventListener('click',function(){
-  const f=document.getElementById('contactForm');
-  f.classList.toggle('hidden');
-  this.textContent=f.classList.contains('hidden')?'Buy Now – $1,500 USDC':'Close Form';
-});
-
-// Free EA form toggle (Main Section - direct button click)
-document.getElementById('freeDownloadBtn').addEventListener('click',function(){
-  const f=document.getElementById('freeContactForm');
-  f.classList.toggle('hidden');
-  this.textContent=f.classList.contains('hidden')?'Get Free EA via Email':'Close Form';
-});
-
-// Free EA form toggle (triggered from other places like Hero, Free Backtest section, mobile menu)
-function toggleFreeForm(e){
-  if(e && e.preventDefault) e.preventDefault();
-  const freeSection = document.getElementById('free');
-  const f = document.getElementById('freeContactForm');
-  const btn = document.getElementById('freeDownloadBtn');
-  
-  // Scroll to free section smoothly
-  if(freeSection) freeSection.scrollIntoView({behavior: 'smooth'});
-  
-  // Open the form (ensure it's visible)
-  setTimeout(() => {
-    if(f.classList.contains('hidden')) {
-      f.classList.remove('hidden');
-      if(btn) btn.textContent = 'Close Form';
+// ==========================================
+// GA4 TRACKING HELPER
+// ==========================================
+function trackGA4(eventName, params) {
+    if (typeof gtag === 'function') {
+        gtag('event', eventName, params);
     }
-  }, 600);
 }
 
-// Free EA form toggle (Install Section)
+// Track Form Submissions (The actual conversions!)
+document.querySelectorAll('form').forEach(form => {
+    form.addEventListener('submit', function() {
+        const subjectInput = this.querySelector('input[name="_subject"]');
+        const subject = subjectInput ? subjectInput.value : '';
+        if (subject.includes('Purchase')) {
+            trackGA4('submit_paid_inquiry', {
+                'event_category': 'conversion',
+                'event_label': 'Paid Form Submitted',
+                'value': 1500,
+                'currency': 'USD'
+            });
+        } else {
+            trackGA4('submit_free_request', {
+                'event_category': 'conversion',
+                'event_label': 'Free EA Form Submitted'
+            });
+        }
+    });
+});
+
+// Buy form toggle + Track
+document.getElementById('buyNowBtn').addEventListener('click',function(){
+    trackGA4('click_buy_inquiry', {
+        'event_category': 'engagement',
+        'event_label': 'Buy $1500 Button'
+    });
+    const f=document.getElementById('contactForm');
+    f.classList.toggle('hidden');
+    this.textContent=f.classList.contains('hidden')?'Buy Now – $1,500 USDC':'Close Form';
+});
+
+// Free EA form toggle (Main Section) + Track
+document.getElementById('freeDownloadBtn').addEventListener('click',function(){
+    trackGA4('click_free_ea', { 'event_label': 'Main Section Button' });
+    const f=document.getElementById('freeContactForm');
+    f.classList.toggle('hidden');
+    this.textContent=f.classList.contains('hidden')?'Get Free EA via Email':'Close Form';
+});
+
+// Free EA form toggle (Hero / Text Links) + Track
+function toggleFreeForm(e){
+    if(e && e.preventDefault) e.preventDefault();
+    trackGA4('click_free_ea', { 'event_label': e.target.id || e.target.textContent.trim() });
+    const freeSection = document.getElementById('free');
+    const f = document.getElementById('freeContactForm');
+    const btn = document.getElementById('freeDownloadBtn');
+    if(freeSection) freeSection.scrollIntoView({behavior: 'smooth'});
+    setTimeout(() => {
+        if(f.classList.contains('hidden')) {
+            f.classList.remove('hidden');
+            if(btn) btn.textContent = 'Close Form';
+        }
+    }, 600);
+}
+
+// Free EA form toggle (Install Section) + Track
 document.getElementById('installDownloadBtn').addEventListener('click',function(){
-  const f=document.getElementById('installContactForm');
-  f.classList.toggle('hidden');
-  this.textContent=f.classList.contains('hidden')?'Request free EA via email':'Close Form';
+    trackGA4('click_free_ea', { 'event_label': 'Install Guide Link' });
+    const f=document.getElementById('installContactForm');
+    f.classList.toggle('hidden');
+    this.textContent=f.classList.contains('hidden')?'Request free EA via email':'Close Form';
 });
 
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',function(e){
-    e.preventDefault();
-    const t=document.querySelector(this.getAttribute('href'));
-    if(t) t.scrollIntoView({behavior:'smooth'});
-  });
+    a.addEventListener('click',function(e){
+        if(!this.getAttribute('onclick')) {
+            e.preventDefault();
+            const t=document.querySelector(this.getAttribute('href'));
+            if(t) t.scrollIntoView({behavior:'smooth'});
+        }
+    });
 });
 
 // Mobile menu
 function closeMobileMenu(){document.getElementById('mobileDropdown').classList.remove('open');}
 document.addEventListener('click',function(e){
-  const topNav=document.getElementById('topNav');
-  const mobileDropdown=document.getElementById('mobileDropdown');
-  if(topNav && mobileDropdown && !topNav.contains(e.target) && mobileDropdown.classList.contains('open')){
-    closeMobileMenu();
-  }
+    const topNav=document.getElementById('topNav');
+    const mobileDropdown=document.getElementById('mobileDropdown');
+    if(topNav && mobileDropdown && !topNav.contains(e.target) && mobileDropdown.classList.contains('open')){
+        closeMobileMenu();
+    }
 });
 </script>
 </body>
