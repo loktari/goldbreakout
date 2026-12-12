@@ -14,478 +14,1199 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://loktari.github.io/goldbreakout/logo.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GoldBreakoutAI","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","description":"Asymmetric gold breakout Expert Advisor for XAUUSD.","offers":{"@type":"Offer","price":"1500","priceCurrency":"USD"},"author":{"@type":"Person","name":"Lok"}}</script>
-
 <!-- Google tag (gtag.js) - COOKIELESS MODE -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5TNJQ2NKN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
-  // 'storage': 'none' strictly forbids GA4 from creating _ga cookies
-  gtag('config', 'G-K5TNJQ2NKN', {
-    'storage': 'none',
-    'cookie_update': false
-  });
+  gtag('config', 'G-K5TNJQ2NKN', { 'storage': 'none', 'cookie_update': false });
 </script>
-
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#D4AF37;--accent-hover:#c09b23;--accent-rgb:212,175,55;--bg:#050505;--bg-secondary:#0f0f0f;--text-primary:#f5f5f5;--text-secondary:#a3a3a3;--card-bg:#0f0f0f;--card-border:#262626;--input-bg:#0a0a0a;--input-border:#262626;--nav-bg:rgba(5,5,5,0.85);--nav-border:#1a1a1a;--hover-bg:#171717;--button-text:#050505;--footer-bg:#080808;}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text-primary);margin:0;position:relative;}
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");opacity:0.03;pointer-events:none;z-index:1;}
-body > *:not(.animated-bg){position:relative;z-index:2;}
+/* ============================================================
+   GOLDBREAKOUT AI — v3 "SIGNAL"
+   One clean scroll. Light porcelain base, ink type,
+   signal-orange accent, dark punctuation sections.
+   ============================================================ */
+:root{
+  --paper:#F4F1EA;
+  --paper2:#EAE6DB;
+  --card:#FBFAF7;
+  --ink:#171A1F;
+  --ink2:#3C414B;
+  --mut:#6B7078;
+  --line:rgba(23,26,31,.14);
+  --line2:rgba(23,26,31,.07);
+  --acc:#FF4D00;
+  --acc-d:#D94200;
+  --acc-soft:rgba(255,77,0,.09);
+  --ok:#0E7A4E;
+  --dark:#14161A;
+  --dark2:#1C1F25;
+  --dtxt:#EDEBE4;
+  --dmut:#9AA0A8;
+  --dline:rgba(237,235,228,.14);
+  --sg:'Space Grotesk',Helvetica,sans-serif;
+  --ps:'IBM Plex Sans',Helvetica,sans-serif;
+  --pm:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --nav-h:68px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;background:var(--paper);}
+body{font-family:var(--ps);background:transparent;color:var(--ink);font-size:16.5px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+main,footer{position:relative;z-index:1;}
+#bgWall{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+#bgDots{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(23,26,31,.14) 1px,transparent 1px);background-size:24px 24px;}
+body.bg-gl #bgDots{display:none;}
+html.js .hv-fallback{display:none;}
+::selection{background:var(--acc);color:#fff;}
+img{max-width:100%;display:block;}
+a{color:var(--acc);text-decoration:none;}
+a:hover{text-decoration:underline;text-underline-offset:3px;}
+button{font:inherit;cursor:pointer;color:inherit;}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;}
+section{scroll-margin-top:calc(var(--nav-h) + 16px);position:relative;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,44px);}
 
-.animated-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#050505;}
-.animated-bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,0.06) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);}
-.animated-bg .wave{position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at center,rgba(212,175,55,0.18) 0%,transparent 45%);animation:waveMove 12s ease-in-out infinite alternate;mix-blend-mode:screen;}
-.animated-bg .wave2{position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at center,rgba(252,211,77,0.12) 0%,transparent 55%);animation:waveMove2 18s ease-in-out infinite alternate-reverse;mix-blend-mode:screen;}
-@keyframes waveMove{0%{transform:translate(10%,10%) scale(1);}100%{transform:translate(60%,60%) scale(1.2);}}
-@keyframes waveMove2{0%{transform:translate(70%,20%) scale(1.1);}100%{transform:translate(20%,80%) scale(0.9);}}
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:1200;background:linear-gradient(90deg,var(--acc-d),var(--acc),#FF8A4D);}
 
-#spotlight{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.08) 0%,rgba(0,0,0,0) 60%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:transform 0.1s ease-out;mix-blend-mode:screen;}
-.accent{color:var(--accent);}
-.btn-primary{background:linear-gradient(135deg,#D4AF37 0%,#FCD34D 50%,#D4AF37 100%);background-size:200% 100%;color:var(--button-text);padding:0.9rem 2.2rem;border-radius:8px;font-weight:700;cursor:pointer;border:none;display:inline-block;transition:all 0.3s;position:relative;overflow:hidden;letter-spacing:0.02em;}
-.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transition:left 0.6s;}
-.btn-primary:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,0.3);}
-.btn-primary:hover::before{left:100%;}
-.btn-outline{border:1px solid var(--accent);color:var(--accent);padding:0.9rem 2.2rem;border-radius:8px;font-weight:600;transition:all 0.3s;display:inline-block;}
-.btn-outline:hover{background:var(--accent);color:var(--button-text);box-shadow:0 10px 30px rgba(212,175,55,0.2);}
-.nav-link{color:var(--text-secondary);transition:color 0.2s;font-size:0.9rem;font-weight:500;}
-.nav-link:hover{color:var(--accent);}
-.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:2rem;transition:all 0.4s ease;position:relative;overflow:hidden;}
-.card::before{content:'';position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(135deg,transparent,rgba(212,175,55,0.5),transparent);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity 0.4s;pointer-events:none;}
-.card:hover::before{opacity:1;}
-.card:hover{transform:translateY(-4px);}
-.input-field{background:var(--input-bg);border:1px solid var(--input-border);color:var(--text-primary);padding:0.75rem;border-radius:8px;width:100%;}
-.input-field:focus{border-color:var(--accent);outline:none;}
-#topNav{position:fixed;top:0;left:0;right:0;background:var(--nav-bg);border-bottom:1px solid var(--nav-border);z-index:50;backdrop-filter:blur(20px);padding:1rem;}
-#topNav .container{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
-.nav-links{display:flex;align-items:center;gap:2rem;}
-.nav-pill{background:linear-gradient(135deg,#D4AF37,#FCD34D);color:var(--button-text);padding:0.5rem 1.2rem;border-radius:9999px;font-weight:700;font-size:0.85rem;}
-.nav-dropdown{position:relative;}
-.dropdown-toggle{background:none;border:none;cursor:pointer;font:inherit;color:var(--text-secondary);display:flex;align-items:center;gap:0.25rem;}
-.dropdown-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:rgba(15,15,15,0.95);border:1px solid var(--card-border);border-radius:12px;padding:0.5rem;min-width:220px;box-shadow:0 20px 50px rgba(0,0,0,0.8);z-index:100;padding-top:1.5rem;backdrop-filter:blur(20px);}
-.dropdown-menu::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5rem;}
-.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block;animation:fadeIn 0.3s;}
-@keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(-10px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
-.dropdown-item{display:block;padding:0.6rem 1rem;color:var(--text-secondary);border-radius:8px;transition:all 0.2s;}
-.dropdown-item:hover{background:var(--hover-bg);color:var(--accent);}
-#mobileMenuBtn{display:none;background:none;border:none;font-size:1.5rem;color:var(--text-primary);cursor:pointer;}
-@media(max-width:767px){.nav-links{display:none;}#mobileMenuBtn{display:block;}}
-#mobileDropdown{display:none;position:absolute;top:100%;left:0;right:0;background:var(--nav-bg);border-bottom:1px solid var(--nav-border);padding:1rem;flex-direction:column;gap:0.75rem;backdrop-filter:blur(20px);max-height:80vh;overflow-y:auto;}
-#mobileDropdown.open{display:flex;}
-#mobileDropdown .nav-section-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--accent);margin-top:0.5rem;padding-bottom:0.25rem;border-bottom:1px solid var(--card-border);}
-.founder-note{background:linear-gradient(135deg,#0f0f0f,#1a1a1a);border-left:4px solid var(--accent);}
-.signature{font-family:'Playfair Display',serif;font-style:italic;color:var(--accent);font-size:2rem;}
-details{border:1px solid var(--card-border);border-radius:12px;overflow:hidden;}
-details[open]{border-color:var(--accent);}
-details summary{list-style:none;padding:1.25rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:500;}
-details summary::-webkit-details-marker{display:none;}
-details summary .chevron{transition:transform 0.3s;color:var(--accent);font-size:1.25rem;}
-details[open] summary .chevron{transform:rotate(45deg);}
-details .content{overflow:hidden;padding:0 1.5rem;}
-#progressBar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);width:0%;z-index:100;}
-.reveal{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1);}
-.reveal.visible{opacity:1;transform:translateY(0);}
-#stickyMobileCTA{position:fixed;bottom:1rem;left:1rem;right:1rem;z-index:40;display:none;animation:slideUp 0.3s ease;}
-@keyframes slideUp{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
-@media(max-width:767px){#stickyMobileCTA.show{display:block;}}
-.yt-link svg{fill:var(--text-secondary);transition:fill 0.2s;}
-.yt-link:hover svg{fill:var(--accent);}
-h1,h2,h3{font-weight:700;letter-spacing:-0.02em;}
-code{font-family:monospace;background:var(--hover-bg);padding:0.1rem 0.3rem;border-radius:4px;font-size:0.85em;color:var(--accent);}
-.text-gradient{background:linear-gradient(135deg,#D4AF37 0%,#FCD34D 50%,#D4AF37 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+/* ---------- nav ---------- */
+#nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;display:flex;align-items:center;border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s;}
+#nav.scrolled{background:rgba(244,241,234,.85);backdrop-filter:blur(14px);border-bottom-color:var(--line);}
+#nav .wrap{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;}
+.wordmark{display:flex;flex-direction:column;line-height:1;text-decoration:none;color:var(--ink);}
+.wordmark b{font-family:var(--sg);font-weight:700;font-size:20px;letter-spacing:-.02em;}
+.wordmark b i{font-style:normal;color:var(--acc);}
+.wordmark span{font-family:var(--pm);font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-top:5px;}
+.nav-links{display:flex;align-items:center;gap:24px;}
+.nav-link{font-family:var(--pm);font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);text-decoration:none;position:relative;padding:6px 0;transition:color .2s;}
+.nav-link::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);transition:width .3s var(--ease);}
+.nav-link:hover{color:var(--ink);}
+.nav-link:hover::after{width:100%;}
+.btn{font-family:var(--pm);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  padding:14px 24px;border-radius:9px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:all .22s var(--ease);text-decoration:none!important;position:relative;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,26,31,.16);}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#fff;}
+.btn.solid:hover{background:var(--acc-d);border-color:var(--acc-d);box-shadow:0 12px 28px rgba(255,77,0,.32);}
+.btn.quiet{border-color:var(--line);color:var(--mut);}
+.btn.quiet:hover{color:var(--ink);border-color:var(--ink);}
+.btn.wide{width:100%;}
+.btn.sm{padding:10px 18px;font-size:10.5px;}
+#burger{display:none;background:none;border:1px solid var(--line);border-radius:9px;width:42px;height:42px;flex-direction:column;gap:5px;align-items:center;justify-content:center;}
+#burger i{display:block;width:17px;height:1.5px;background:var(--ink);transition:all .3s;}
+#burger.open i:nth-child(1){transform:translateY(3.2px) rotate(45deg);}
+#burger.open i:nth-child(2){opacity:0;}
+#burger.open i:nth-child(3){transform:translateY(-3.2px) rotate(-45deg);}
+#mmenu{position:fixed;top:var(--nav-h);left:0;right:0;z-index:999;background:rgba(244,241,234,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px clamp(20px,5vw,44px) 22px;display:none;flex-direction:column;}
+#mmenu.open{display:flex;animation:ddIn .3s var(--ease);}
+@keyframes ddIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#mmenu a{font-family:var(--pm);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding:13px 2px;border-bottom:1px solid var(--line2);text-decoration:none;}
+#mmenu a:hover{color:var(--acc);}
+#mmenu .mm-cta{margin-top:16px;border-bottom:none;}
+@media(max-width:920px){.nav-links{display:none;}#burger{display:flex;}}
+
+/* ---------- hero ---------- */
+#home{padding:calc(var(--nav-h) + clamp(40px,7vh,84px)) 0 clamp(48px,7vh,80px);position:relative;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,4vw,56px);align-items:center;}
+.hero-copy{grid-column:1/7;}
+.eyebrow{font-family:var(--pm);font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.eyebrow::before{content:'';width:30px;height:2px;background:var(--acc);flex:none;}
+h1.bigtitle{font-family:var(--sg);font-weight:700;font-size:clamp(44px,6.4vw,78px);letter-spacing:-.035em;line-height:.98;margin-bottom:14px;}
+h1.bigtitle i{font-style:normal;color:var(--acc);}
+.bigsub{font-family:var(--ps);font-style:italic;font-size:clamp(16px,1.8vw,20px);color:var(--mut);margin-bottom:28px;}
+.valprop{font-family:var(--sg);font-weight:600;font-size:clamp(17px,1.9vw,21px);letter-spacing:-.01em;line-height:1.45;margin-bottom:20px;}
+.valprop .o{color:var(--acc);}
+.hero-copy .db{max-width:56ch;}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
+/* hero visual */
+.hero-visual{grid-column:8/13;position:relative;}
+.hv-panel{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:4/3.6;background:var(--card);box-shadow:0 24px 70px rgba(23,26,31,.14);}
+#heroCurve{position:absolute;inset:0;width:100%;height:100%;}
+.hv-fallback{position:absolute;inset:0;background-image:radial-gradient(rgba(23,26,31,.16) 1px,transparent 1px);background-size:22px 22px;}
+body.hgl-on .hv-fallback{display:none;}
+.hv-hud{position:absolute;font-family:var(--pm);font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);background:rgba(251,250,247,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:7px;padding:6px 10px;display:flex;align-items:center;gap:8px;}
+.hv-tl{top:12px;left:12px;}
+.hv-tr{top:12px;right:12px;}
+.hv-br{bottom:12px;right:12px;}
+.hv-hud .dot{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hv-stat{position:absolute;left:-26px;bottom:-26px;width:min(280px,74%);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 18px 50px rgba(23,26,31,.16);}
+.hv-stat b{display:block;font-family:var(--sg);font-weight:700;font-size:34px;letter-spacing:-.02em;color:var(--acc);line-height:1;margin-bottom:8px;}
+.hv-stat span{display:block;font-family:var(--pm);font-size:10.5px;line-height:1.6;color:var(--mut);}
+@media(max-width:920px){
+  .hero-copy{grid-column:1/-1;}
+  .hero-visual{grid-column:1/-1;margin-top:34px;}
+  .hv-stat{left:12px;bottom:-20px;width:min(280px,80%);}
+}
+
+/* ---------- ticker ---------- */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(234,230,219,.85);overflow:hidden;padding:13px 0;}
+.ticker .rail{display:flex;width:max-content;animation:railRun 36s linear infinite;}
+.ticker:hover .rail{animation-play-state:paused;}
+.ticker span{font-family:var(--pm);font-size:10.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);padding:0 26px;display:flex;align-items:center;gap:26px;white-space:nowrap;}
+.ticker span::after{content:'◆';color:var(--acc);font-size:7px;}
+.ticker b{color:var(--ink);font-weight:600;}
+@keyframes railRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(76px,10vw,130px) 0;background:rgba(244,241,234,.72);}
+.sec.founder{background:rgba(234,230,219,.80);}
+.sec.white{background:rgba(251,250,247,.80);}
+.sec.dark{background:var(--dark);color:var(--dtxt);border-top:1px solid var(--dline);}
+#results{border-top:2px solid var(--acc);}
+.sec-head{margin-bottom:clamp(34px,5vw,56px);max-width:820px;}
+.sec-kick{display:flex;align-items:center;gap:14px;font-family:var(--pm);font-size:10.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:18px;}
+.sec-kick .no{border:1px solid var(--acc);border-radius:6px;padding:3px 8px;font-size:10px;}
+.sec-kick::after{content:'';flex:1;height:1px;background:var(--line);}
+.sec.dark .sec-kick::after{background:var(--dline);}
+h2.sec-title{font-family:var(--sg);font-weight:700;font-size:clamp(28px,4.2vw,48px);letter-spacing:-.025em;line-height:1.08;text-wrap:balance;}
+.sec.dark h2.sec-title{color:var(--dtxt);}
+.mask{display:block;overflow:hidden;}
+.mask>span{display:block;transform:translateY(110%);transition:transform .95s var(--ease);}
+.visible .mask>span{transform:none;}
+/* reveals */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0s);}
+.js .rv.visible{opacity:1;transform:none;}
+/* prose */
+.db{font-size:15.5px;line-height:1.75;color:var(--ink2);margin:0 0 16px;max-width:70ch;}
+.db strong{color:var(--ink);font-weight:600;}
+.db em{font-style:italic;}
+.sec.dark .db{color:var(--dmut);}
+.sec.dark .db strong{color:var(--dtxt);}
+.punch{border-left:3px solid var(--acc);background:var(--acc-soft);border-radius:0 10px 10px 0;padding:14px 20px;font-style:italic;font-weight:500;font-size:16px;line-height:1.6;color:var(--ink);margin:20px 0;max-width:64ch;}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;}
+@media(max-width:880px){.cols-2{grid-template-columns:1fr;}}
+.hr{height:1px;background:var(--line);border:none;margin:30px 0;}
+.sec.dark .hr{background:var(--dline);}
+
+/* sticky two-col (edge section) */
+.sticky2{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(28px,5vw,72px);align-items:start;}
+.sticky2 .sticky-col{position:sticky;top:calc(var(--nav-h) + 30px);}
+@media(max-width:880px){.sticky2{grid-template-columns:1fr;}.sticky2 .sticky-col{position:static;}}
+
+/* chart box */
+.chartbox{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px 24px;box-shadow:0 14px 44px rgba(23,26,31,.08);}
+.chartlabels{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--pm);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:14px;}
+.chartlabels b{color:var(--acc);font-weight:600;}
+#skewCv{width:100%;height:300px;display:block;}
+.chartcap{font-family:var(--pm);font-size:10.5px;color:var(--mut);line-height:1.7;border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;}
+.chartcap b{color:var(--ink2);font-weight:600;}
+
+/* stats band */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;border:1px solid var(--dline);border-radius:16px;overflow:hidden;background:var(--dline);}
+.stat{padding:clamp(22px,2.6vw,34px) clamp(16px,2vw,26px);background:var(--dark2);}
+.stat b{display:block;font-family:var(--sg);font-weight:700;font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;color:var(--acc);line-height:1.05;margin-bottom:12px;}
+.stat span{display:block;font-family:var(--pm);font-size:10.5px;line-height:1.7;letter-spacing:.04em;color:var(--dmut);}
+@media(max-width:1024px){.stats{grid-template-columns:repeat(2,1fr);}.stat:last-child{grid-column:1/-1;}}
+@media(max-width:600px){.stats{grid-template-columns:1fr;}.stat:last-child{grid-column:auto;}}
+
+/* cards / panels */
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(24px,3vw,38px);}
+.sec.dark .panel{background:var(--dark2);border-color:var(--dline);}
+.tag{font-family:var(--pm);font-size:9.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:14px;}
+.panel h3{font-family:var(--sg);font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;}
+.panel p{font-size:14.5px;line-height:1.65;color:var(--mut);}
+.sec.dark .panel p{color:#B9BEC6;}
+.sec.dark .panel p strong{color:var(--dtxt);}
+.res-notes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px);margin-top:clamp(30px,4.5vw,54px);}
+@media(max-width:880px){.res-notes{grid-template-columns:1fr;}}
+.checks{list-style:none;margin:6px 0 0;}
+.checks li{display:flex;gap:12px;align-items:baseline;padding:8px 0;font-size:14.5px;color:var(--ink2);}
+.checks li::before{content:'✓';color:var(--ok);font-weight:700;font-family:var(--pm);flex:none;}
+.chip{display:inline-block;font-family:var(--pm);font-size:11px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:5px 11px;}
+.linkbtn{background:none;border:none;color:var(--acc);text-decoration:underline;text-underline-offset:4px;font-size:inherit;padding:0;font-family:inherit;cursor:pointer;}
+.linkbtn:hover{color:var(--acc-d);}
+
+/* free card */
+.free-card{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 20px 60px rgba(23,26,31,.09);}
+.free-card .fc-l{padding:clamp(26px,3.2vw,44px);border-right:1px solid var(--line);}
+.free-card .fc-r{padding:clamp(26px,3.2vw,44px);display:flex;flex-direction:column;justify-content:center;gap:16px;background:linear-gradient(160deg,var(--paper),var(--card));}
+@media(max-width:820px){.free-card{grid-template-columns:1fr;}.free-card .fc-l{border-right:none;border-bottom:1px solid var(--line);}}
+
+/* forms */
+.fld{width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-family:var(--ps);font-size:14.5px;padding:13px 15px;transition:border-color .2s,box-shadow .2s;outline:none;}
+.fld:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft);}
+.fld::placeholder{color:#9AA0A8;}
+textarea.fld{resize:vertical;min-height:92px;}
+.fnote{font-family:var(--pm);font-size:11px;color:var(--mut);font-style:italic;margin-top:11px;line-height:1.65;}
+.consent{display:flex;gap:11px;align-items:flex-start;font-size:13px;color:var(--mut);margin:15px 0;line-height:1.6;}
+.consent input{margin-top:3px;accent-color:var(--acc);width:16px;height:16px;flex:none;}
+.consent a{color:var(--acc);}
+.formshell{max-height:0;overflow:hidden;opacity:0;transition:max-height .55s var(--ease),opacity .4s,margin .4s;}
+.formshell.open{max-height:900px;opacity:1;margin-top:18px;}
+
+/* founder letter */
+.letter{max-width:760px;margin:0 auto;position:relative;}
+.letter .db{font-size:16.5px;line-height:1.85;}
+.letter .db:first-of-type::first-letter{font-family:var(--sg);font-weight:700;font-size:3.9em;float:left;line-height:.85;padding:6px 14px 0 0;color:var(--acc);}
+.sig{font-family:var(--ps);font-style:italic;font-weight:500;font-size:28px;color:var(--ink);text-align:right;margin-top:26px;position:relative;display:inline-block;float:right;}
+.sig::after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) .3s;}
+.visible .sig::after{transform:scaleX(1);}
+.clearfix{clear:both;}
+
+/* figures */
+.figw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:0;}
+.sec.dark .figw{border-color:var(--dline);background:var(--dark2);}
+.figw .iw{overflow:hidden;}
+.figw img{width:100%;transition:transform 1.2s var(--ease);}
+.figw:hover img{transform:scale(1.025);}
+.figw figcaption{display:flex;justify-content:space-between;gap:12px;font-family:var(--pm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:12px 15px;border-top:1px solid var(--line2);}
+.sec.dark .figw figcaption{color:var(--dmut);border-top-color:var(--dline);}
+.figw figcaption b{color:var(--acc);font-weight:600;}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,34px);}
+@media(max-width:820px){.figs{grid-template-columns:1fr;}}
+
+/* pricing */
+.price-stage{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center;}
+@media(max-width:880px){.price-stage{grid-template-columns:1fr;}}
+.price-side .serif-note{font-family:var(--sg);font-weight:600;font-size:clamp(19px,2.1vw,24px);letter-spacing:-.01em;line-height:1.4;margin-bottom:18px;color:var(--ink);}
+.pricecard{border:1px solid var(--line);border-radius:18px;background:linear-gradient(#fff,var(--paper));padding:clamp(30px,3.6vw,46px);position:relative;box-shadow:0 26px 80px rgba(23,26,31,.12);}
+.pricecard::before{content:'';position:absolute;inset:10px;border:1px solid var(--line2);border-radius:12px;pointer-events:none;}
+.tier{font-family:var(--pm);font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-bottom:12px;}
+.pricecard h3{font-family:var(--sg);font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;margin-bottom:18px;}
+#priceNum{font-family:var(--sg);font-size:clamp(52px,6.4vw,72px);font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1;margin-bottom:14px;}
+.psub{font-family:var(--pm);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:24px;}
+.fine{font-size:12.5px;color:var(--mut);font-style:italic;margin:18px 0 24px;line-height:1.65;}
+
+/* accordions */
+.accw{border-top:1px solid var(--line);}
+.ai{border-bottom:1px solid var(--line);}
+.ah{width:100%;background:none;border:none;display:flex;align-items:center;gap:16px;padding:19px 2px;text-align:left;transition:color .2s;}
+.qn{font-family:var(--pm);font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--acc);flex:none;min-width:36px;}
+.qq{font-family:var(--sg);font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.35;flex:1;}
+.pm2{flex:none;width:25px;height:25px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;position:relative;transition:all .3s var(--ease);background:#fff;}
+.pm2::before,.pm2::after{content:'';position:absolute;background:var(--ink2);transition:all .3s var(--ease);}
+.pm2::before{width:10px;height:1.5px;}
+.pm2::after{width:1.5px;height:10px;}
+.ai.open .pm2{border-color:var(--acc);transform:rotate(135deg);}
+.ai.open .pm2::before,.ai.open .pm2::after{background:var(--acc);}
+.ai.open .qq{color:var(--acc-d);}
+.ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease);}
+.ai.open .ab{grid-template-rows:1fr;}
+.ab>div{overflow:hidden;}
+.abin{padding:0 2px 24px 52px;max-width:76ch;border-left:2px solid rgba(255,77,0,.28);margin-left:12px;}
+.abin p{font-size:14px;line-height:1.78;color:var(--ink2);margin:0 0 12px;}
+.abin p:last-child{margin-bottom:0;}
+.abin strong{color:var(--ink);font-weight:600;}
+.abin a{word-break:break-word;}
+@media(max-width:640px){.abin{padding-left:20px;margin-left:0;}}
+
+/* install steps */
+.steps{counter-reset:st;list-style:none;margin:4px 0 0;}
+.steps li{counter-increment:st;display:flex;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--ink2);}
+.steps li:last-child{border-bottom:none;}
+.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--pm);font-size:11px;font-weight:600;color:var(--acc);flex:none;}
+.steps strong{color:var(--ink);}
+
+/* footer */
+footer{background:var(--dark);color:var(--dmut);padding:clamp(48px,7vw,80px) 0 36px;}
+.foot-mark{font-family:var(--sg);font-weight:700;font-size:clamp(38px,7vw,84px);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(237,235,228,.3);line-height:1;margin-bottom:clamp(28px,4vw,48px);}
+.foot-mark i{font-style:normal;-webkit-text-stroke:1px rgba(255,77,0,.55);}
+.foot-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;font-family:var(--pm);font-size:11px;letter-spacing:.08em;}
+.foot-row a{color:var(--acc);}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap;}
+.foot-risk{margin-top:22px;font-size:12.5px;opacity:.8;max-width:640px;}
+
+/* sticky mobile CTA */
+#stickyCta{position:fixed;left:12px;right:12px;bottom:12px;z-index:900;display:none;}
+#stickyCta .btn{box-shadow:0 14px 40px rgba(255,77,0,.35);}
+#stickyCta.show{display:block;animation:ctaUp .45s var(--ease);}
+@keyframes ctaUp{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}
+
+@media(max-width:640px){
+  .hv-stat{position:static;width:auto;margin-top:14px;}
+  .hero-visual{margin-bottom:10px;}
+}
+
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
+  .js .rv{opacity:1;transform:none;}
+  .mask>span{transform:none;}
+  .ticker .rail{animation:none;}
+}
 </style>
 </head>
 <body>
 
-<!-- Pulsing Grid Background (#7) -->
-<div class="animated-bg">
-  <div class="grid"></div>
-  <div class="wave"></div>
-  <div class="wave2"></div>
-</div>
+<canvas id="bgWall" aria-hidden="true"></canvas>
+<div id="bgDots" aria-hidden="true"></div>
 
-<div id="spotlight"></div>
-<div id="progressBar"></div>
+<div id="prog" aria-hidden="true"></div>
 
-<header id="topNav">
-<div class="container">
-<a href="#home" class="flex items-center space-x-3">
-<div class="flex flex-col leading-none">
-<span class="text-2xl font-bold tracking-tight"><span class="text-gradient">BREAKOUT</span><span class="text-white">AI</span></span>
-<span class="text-[10px] text-secondary tracking-[0.3em] uppercase">Gold Edition</span>
-</div>
-</a>
-<div class="nav-links">
-<a href="#home" class="nav-link">Home</a>
-<a href="#strategy" class="nav-link">Strategy</a>
-<a href="#free" class="nav-link">Free Version</a>
-<div class="nav-dropdown">
-<button class="dropdown-toggle">More ▾</button>
-<div class="dropdown-menu">
-<a href="#founder" class="dropdown-item">Founder</a>
-<a href="#features" class="dropdown-item">Features</a>
-<a href="#gold-breakout-ea-mt5" class="dropdown-item">MT5 EA</a>
-<a href="#free-gold-breakout-backtest" class="dropdown-item">Free Backtest</a>
-<a href="#asymmetric-trading-strategy-xauusd" class="dropdown-item">Asymmetric Strategy</a>
-<a href="#backtest" class="dropdown-item">Results</a>
-<a href="#install" class="dropdown-item">Install Guide</a>
-<a href="#faq" class="dropdown-item">FAQ</a>
-<a href="#legal" class="dropdown-item">Legal</a>
-</div>
-</div>
-<a href="#pricing" class="nav-pill">Get Unlocked</a>
-<a href="https://www.youtube.com/@lokbreakoutai" target="_blank" class="yt-link"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.7 31.7 0 0 0 0 12a31.7 31.7 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.84.55 9.38.55 9.38.55s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.7 31.7 0 0 0 24 12a31.7 31.7 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
-</div>
-<button id="mobileMenuBtn" onclick="document.getElementById('mobileDropdown').classList.toggle('open')">☰</button>
-</div>
-
-<!-- Full Mobile Menu -->
-<div id="mobileDropdown">
-<a href="#home" class="nav-link" onclick="closeMobileMenu()">Home</a>
-<a href="#strategy" class="nav-link" onclick="closeMobileMenu()">Strategy</a>
-<a href="#free" class="nav-link" onclick="closeMobileMenu(); setTimeout(()=>toggleFreeForm(),300)">Free Version</a>
-<a href="#pricing" class="nav-pill" onclick="closeMobileMenu()">Get Unlocked</a>
-<div class="nav-section-label">More Sections</div>
-<a href="#founder" class="nav-link" onclick="closeMobileMenu()">Founder</a>
-<a href="#features" class="nav-link" onclick="closeMobileMenu()">Features</a>
-<a href="#gold-breakout-ea-mt5" class="nav-link" onclick="closeMobileMenu()">MT5 EA</a>
-<a href="#free-gold-breakout-backtest" class="nav-link" onclick="closeMobileMenu()">Free Backtest</a>
-<a href="#asymmetric-trading-strategy-xauusd" class="nav-link" onclick="closeMobileMenu()">Asymmetric Strategy</a>
-<a href="#backtest" class="nav-link" onclick="closeMobileMenu()">Results</a>
-<a href="#install" class="nav-link" onclick="closeMobileMenu()">Install Guide</a>
-<a href="#faq" class="nav-link" onclick="closeMobileMenu()">FAQ</a>
-<a href="#legal" class="nav-link" onclick="closeMobileMenu()">Legal</a>
-<div class="nav-section-label">Connect</div>
-<a href="https://www.youtube.com/@lokbreakoutai" target="_blank" class="nav-link flex items-center gap-2" onclick="closeMobileMenu()">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.7 31.7 0 0 0 0 12a31.7 31.7 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.84.55 9.38.55 9.38.55s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.7 31.7 0 0 0 24 12a31.7 31.7 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
-  <span>YouTube Channel</span>
-</a>
-</div>
+<!-- ============ NAV ============ -->
+<header id="nav">
+  <div class="wrap">
+    <a href="#home" class="wordmark" aria-label="GoldBreakout AI — home">
+      <b>GoldBreakout<i>AI</i></b>
+      <span>by Lok · Gold Edition</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#strategy" class="nav-link">Strategy</a>
+      <a href="#free" class="nav-link">Free Build</a>
+      <a href="#results" class="nav-link">Results</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#legal" class="nav-link">Legal</a>
+      <a href="#pricing" class="btn solid sm" style="padding:11px 20px;">Get Unlocked</a>
+    </nav>
+    <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
 </header>
 
-<main class="min-h-screen pt-24">
-<section id="home" class="max-w-6xl mx-auto px-6 py-24 text-center">
-<h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">GoldBreakoutAI – Asymmetric Gold Breakout EA for XAUUSD</h1>
-<p class="text-3xl md:text-4xl font-semibold mb-6">
-<span class="text-gradient">Explosive Asymmetric Returns</span><br>
-<span class="accent">Powered by Gold Volatility</span>
-</p>
-<p class="text-secondary max-w-2xl mx-auto mb-10 text-lg">GoldBreakout AI is an accelerator built for traders who understand that <strong class="text-primary">life‑changing wealth requires life‑changing volatility</strong>. It hunts multi‑day gold breakouts in both directions, embracing drawdowns as the price of unfettered upside. It doesn't need price to go up it needs gold to <strong class="text-white">move</strong>. Volatility is the fuel.</p>
-<div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-<button id="heroFreeBtn" class="btn-primary" onclick="toggleFreeForm(event)">Try It Free</button>
-<a href="#pricing" class="btn-outline">Get Unlocked</a>
-<a href="#strategy" class="btn-outline" style="border-color:var(--text-secondary);color:var(--text-secondary)">The Strategy</a>
+<div id="mmenu">
+  <a href="#strategy">Strategy</a>
+  <a href="#free">Free Build</a>
+  <a href="#founder">Founder</a>
+  <a href="#mt5">MT5 + Risk</a>
+  <a href="#results">Results</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <a href="#legal">Legal</a>
+  <a href="#install">Install Guide</a>
+  <a href="#pricing" class="btn solid wide mm-cta">Get Unlocked — $1,500</a>
 </div>
-<div class="flex justify-center mt-8">
-  <img src="logo.jpg" alt="GoldBreakoutAI Logo" class="max-w-xs w-full h-auto" style="filter: drop-shadow(0 0 35px rgba(212,175,55,0.5));" loading="lazy">
-</div>
-</section>
 
-<section id="strategy" class="py-24 px-6 max-w-4xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient">TL;DR – This Is Not a Savings Account</h2>
-<div class="space-y-6 text-secondary text-lg leading-relaxed">
-<p><strong class="text-primary">Traditional money management teaches you to protect capital first.</strong> That's great if you already have wealth to protect. But if you're starting from zero, you need a different engine—one that risks a little to capture a lot.</p>
-<p>GoldBreakout AI is that engine. It enters on daily breakouts of XAUUSD with a deliberate asymmetric risk profile:<br><span class="accent font-semibold">Frequent breakeven / small wins. Rare, violent wins. Rare calculated losses. The result is exponential growth.</span></p>
-<p>You will experience drawdown. You will experience losing streaks. You will also, in the right conditions, see account growth that is impossible with traditional money management.</p>
-</div>
-</section>
+<main>
 
-<section id="asymmetric-trading-strategy-xauusd" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-8 text-center text-gradient">Asymmetric Trading Strategy XAUUSD</h2>
-<div class="max-w-3xl mx-auto text-secondary text-lg space-y-6">
-<p>This EA executes a pure asymmetric breakout strategy on gold. It places bets when volatility expands beyond key levels – both long and short. By design, it sacrifices frequent small wins for the occasional monster run that can transform an account.</p>
-<p>Unlike conventional systems that try to eke out a 55% win rate, GoldBreakoutAI thrives on the mathematical edge of positive skew. Most trades hit breakeven or small targets, but a handful capture 5000+ point moves. That's the asymmetry.</p>
-<p>Every parameter is backed by extensive backtesting. The free version lets you verify this for yourself. Volatility is the fuel, and gold rarely sleeps.</p>
-</div>
-</section>
-
-<section id="free" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-8 text-gradient">Free Backtest‑Only Version</h2>
-<p class="text-secondary max-w-2xl mx-auto mb-10 text-lg">The core engine is completely free and fully functional inside the MT5 Strategy Tester. No live trading. No registration. No expiry.</p>
-<div class="card max-w-2xl mx-auto text-left">
-<h3 class="text-xl font-semibold text-primary mb-4 accent">What's Included</h3>
-<ul class="space-y-3 text-secondary"><li>✓ Full breakout logic & trade management</li><li>✓ Backtesting only – locked to Strategy Tester</li><li>✓ Default parameters that we use ourselves</li></ul>
-<div class="mt-8 text-center">
-  <button id="freeDownloadBtn" class="btn-primary w-full sm:w-auto">Get Free EA via Email</button>
-  <div id="freeContactForm" class="hidden mt-6 w-full max-w-md mx-auto text-left">
-      <form action="https://formspree.io/f/mkoebero" method="POST" class="card" style="padding: 1.5rem; border-color: var(--accent);">
-          <p class="text-sm text-secondary mb-3">Enter your email to receive the free backtest-only EA.</p>
-          <input type="email" name="_replyto" placeholder="your@email.com" required class="input-field mb-3">
-          <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request">
-          <input type="hidden" name="message" value="Please send me the free backtest EA.">
-          <button type="submit" class="btn-primary w-full">Send Request</button>
-      </form>
-      <p class="text-xs text-secondary mt-3 text-center italic">I will get back to you within 24 hours with the free EA download link in your email.</p>
+<!-- ============ HERO ============ -->
+<section id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow rv">Asymmetric Gold Breakout EA · XAUUSD · MetaTrader 5</p>
+        <h1 class="bigtitle rv" style="--d:.06s">GoldBreakout<i>AI</i></h1>
+        <p class="bigsub rv" style="--d:.12s">– Asymmetric Gold Breakout EA for XAUUSD</p>
+        <p class="valprop rv" style="--d:.18s">Explosive Asymmetric Returns<br><span class="o">Powered by Gold Volatility</span></p>
+        <p class="db rv" style="--d:.24s">GoldBreakout AI is an accelerator built for traders who understand that <strong>life‑changing wealth requires life‑changing volatility</strong>. It hunts multi‑day gold breakouts in both directions, embracing drawdowns as the price of unfettered upside. It doesn't need price to go up it needs gold to <strong>move</strong>. Volatility is the fuel.</p>
+        <div class="btnrow rv" style="--d:.3s">
+          <a href="#free" class="btn solid magnetic">Try It Free</a>
+          <a href="#pricing" class="btn">Get Unlocked</a>
+          <a href="#strategy" class="btn quiet">The Strategy</a>
+        </div>
+      </div>
+      <div class="hero-visual rv" style="--d:.2s">
+        <div class="hv-panel">
+          <div class="hv-fallback" aria-hidden="true"></div>
+          <canvas id="heroCurve" aria-label="Illustration of an asymmetric equity curve: grinding climbs, deep drawdowns, monster runs"></canvas>
+          <div class="hv-hud hv-tl"><span class="dot"></span>Equity Path</div>
+          <div class="hv-hud hv-tr">XAUUSD · D1</div>
+        </div>
+        <div class="hv-stat">
+          <b style="font-size:29px;">2x–1000x+</b>
+          <span>potential with the right settings — high drawdown, monster runs that transform an account</span>
+        </div>
+      </div>
+    </div>
   </div>
-  <p class="text-xs text-secondary mt-2"><code>GoldBreakoutAI_Free.ex5</code></p>
-</div>
-</div>
 </section>
 
-<section id="free-gold-breakout-backtest" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-8 text-gradient">Free Gold Breakout Backtest</h2>
-<div class="max-w-3xl mx-auto text-secondary text-lg space-y-6">
-<p>You don't need a live account or any commitment to test this EA thoroughly. The free version is a fully‑functional backtesting tool. Run it on XAUUSD historical data inside the MetaTrader 5 Strategy Tester – that's exactly how we validate every parameter update.</p>
-<p>The backtest environment mirrors live conditions with zero financial risk. You can examine every trade, every drawdown, and every explosive run before deciding if this asymmetric approach suits your risk appetite.</p>
-<p><button class="accent underline bg-transparent border-none p-0 cursor-pointer text-base font-normal" onclick="toggleFreeForm(event)">Request the free EA</button> and start backtesting in minutes.</p>
+<!-- ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="rail" id="tickRail">
+    <span><b>Volatility is the fuel</b></span>
+    <span>Explosive asymmetric returns</span>
+    <span>Powered by gold volatility</span>
+    <span><b>Both directions</b> — long &amp; short</span>
+    <span>Free backtest-only build</span>
+    <span><b>The Gold Edition</b> — $1,500</span>
+    <span>Rare, violent wins</span>
+    <span>XAUUSD · MT5 · .ex5 native</span>
+  </div>
 </div>
+
+<!-- ============ 01 · TL;DR ============ -->
+<section id="strategy" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">01</span> Thesis</p>
+      <h2 class="sec-title"><span class="mask"><span>TL;DR – This Is Not a Savings Account</span></span></h2>
+    </div>
+    <div class="cols-2">
+      <div class="rv">
+        <p class="db"><strong>Traditional money management teaches you to protect capital first.</strong> That's great if you already have wealth to protect. But if you're starting from zero, you need a different engine—one that risks a little to capture a lot.</p>
+        <p class="db">GoldBreakout AI is that engine. It enters on daily breakouts of XAUUSD with a deliberate asymmetric risk profile:</p>
+      </div>
+      <div class="rv" style="--d:.12s">
+        <p class="punch">Frequent breakeven / small wins. Rare, violent wins. Rare calculated losses. The result is exponential growth.</p>
+        <p class="db">You will experience drawdown. You will experience losing streaks. You will also, in the right conditions, see account growth that is impossible with traditional money management.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="founder" class="py-24 px-6 max-w-4xl mx-auto border-t border-[var(--card-border)] reveal">
-<div class="founder-note rounded-2xl p-8 md:p-12">
-<h2 class="text-4xl font-bold mb-8 text-gradient text-center">A Personal Note from the Founder</h2>
-<div class="space-y-6 text-secondary leading-relaxed text-lg">
-<p>My nickname is Lok, I'm from a country where jobs don't pay well. The system pushes bright, hard‑working people to emigrate. I stayed. I believe financial markets—approached with mathematical rigor—can be a solution for this.</p>
-<p>This EA was built out of necessity. I needed a capital weapon that could generate asymmetric returns: risking small to capture large. I can't afford to win 51% of the time by tiny percentages. I need the big runners – the 5,000, 10,000, 20,000, ‑point surges, <strong class="text-primary">up or down</strong>.</p>
-<p>I sell this EA to accelerate my own capital growth and to fund my next AI creation. When you buy it, you're not just buying a tool—you're betting on a creator who is still climbing, just like you. A website without marketing is just a dead zone so I will be marketing myself and my creations on Youtube and Social Media. Stay tuned.</p>
-<div class="pt-4 border-t border-[var(--card-border)] text-right"><span class="signature">— Lok</span></div>
-</div>
-</div>
+<!-- ============ 02 · EDGE (sticky) ============ -->
+<section id="edge" class="sec white">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">02</span> The Edge</p>
+      <h2 class="sec-title"><span class="mask"><span>Asymmetric Trading Strategy XAUUSD</span></span></h2>
+    </div>
+    <div class="sticky2">
+      <div class="rv">
+        <p class="db">This EA executes a pure asymmetric breakout strategy on gold. It places bets when volatility expands beyond key levels – both long and short. By design, it sacrifices frequent small wins for the occasional monster run that can transform an account.</p>
+        <p class="db">Unlike conventional systems that try to eke out a 55% win rate, GoldBreakoutAI thrives on the mathematical edge of positive skew. Most trades hit breakeven or small targets, but a handful capture 5000+ point moves. That's the asymmetry.</p>
+        <p class="db">Every parameter is backed by extensive backtesting. The free version lets you verify this for yourself. Volatility is the fuel, and gold rarely sleeps.</p>
+      </div>
+      <div class="sticky-col rv" style="--d:.12s">
+        <div class="chartbox">
+          <p style="font-family:var(--pm);font-size:9.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:14px;">Equity curve — schematic</p>
+          <div class="chartlabels"><span><b>Grind + drawdowns</b> — the price of the ride</span><span><b>Monster runs</b> — the climbs that carry it</span></div>
+          <canvas id="skewCv" role="img" aria-label="Illustration of an asymmetric equity curve: a grinding upward path with visible drawdowns and sharp monster-run climbs"></canvas>
+          <p class="chartcap"><b>Fig. 02 —</b> Illustration of the described equity path — steep climbs and visible drawdowns — not performance data. Run the free build to verify the real curve yourself.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="features" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-12 text-gradient">Core Features</h2>
-<div class="inline-block rounded-2xl overflow-hidden border border-[var(--card-border)]" style="box-shadow:0 0 80px -20px rgba(212,175,55,0.3);"><img src="core.jpg" alt="Core Features" class="w-full max-w-4xl h-auto" loading="lazy"></div>
+<!-- ============ STATS BAND (dark) ============ -->
+<section class="sec dark" style="padding-top:clamp(56px,7vw,90px);padding-bottom:clamp(56px,7vw,90px);">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b data-prefix="~" data-count="85" data-suffix="%">~85%</b><span>win rate this system can achieve — up to ~85% in the right regime</span></div>
+      <div class="stat"><b>2x–1000x+</b><span>potential with the right settings — high drawdown, high reward</span></div>
+      <div class="stat"><b data-prefix="~" data-count="10" data-suffix="%">~10%</b><span>per year with just 2–3% drawdown — with the right settings</span></div>
+      <div class="stat"><b>24/5</b><span>reliable operation — local machine or VPS, optimised for low latency</span></div>
+      <div class="stat"><b>0</b><span>DLLs, no external dependencies — native .ex5, nothing to install but the file</span></div>
+    </div>
+  </div>
 </section>
 
-<section id="gold-breakout-ea-mt5" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-8 text-center text-gradient">Gold Breakout EA MT5</h2>
-<div class="max-w-3xl mx-auto text-secondary text-lg space-y-6">
-<p>GoldBreakoutAI is built exclusively for MetaTrader 5, taking full advantage of its advanced backtesting engine, multi‑threaded optimization, and robust execution. The EA runs natively as an .ex5 file – no DLLs, no external dependencies.</p>
-<p>Whether you're running it on a local machine or a VPS, the EA is optimised for low latency and reliable 24/5 operation. The free version locks to the Strategy Tester, while the Full version unlocks live trading on any MT5 account (hedging or netting).</p>
-<p>Installation is simple: drop the file into the Experts folder, restart MT5, and you're ready. Complete documentation is provided with the Full version.</p>
-</div>
+<!-- ============ 03 · FREE BUILD ============ -->
+<section id="free" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">03</span> No Registration · No Expiry</p>
+      <h2 class="sec-title"><span class="mask"><span>Free Backtest‑Only Version</span></span></h2>
+    </div>
+    <p class="db rv" style="max-width:62ch;margin-bottom:38px;">The core engine is completely free and fully functional inside the MT5 Strategy Tester. No live trading. No registration. No expiry.</p>
+    <div class="free-card rv">
+      <div class="fc-l">
+        <span class="tag">What's Included</span>
+        <ul class="checks">
+          <li>Full breakout logic &amp; trade management</li>
+          <li>Backtesting only – locked to Strategy Tester</li>
+          <li>Default parameters that we use ourselves</li>
+        </ul>
+      </div>
+      <div class="fc-r">
+        <button id="freeBtn" class="btn solid wide magnetic" data-label="Get Free EA via Email" data-form="freeForm">Get Free EA via Email</button>
+        <div id="freeForm" class="formshell">
+          <form action="https://formspree.io/f/mkoebero" method="POST">
+            <p class="fnote" style="margin:0 0 12px;font-style:normal;">Enter your email to receive the free backtest-only EA.</p>
+            <input type="email" name="_replyto" placeholder="your@email.com" required class="fld" style="margin-bottom:12px;">
+            <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request">
+            <input type="hidden" name="message" value="Please send me the free backtest EA.">
+            <button type="submit" class="btn solid wide">Send Request</button>
+          </form>
+          <p class="fnote">I will get back to you within 24 hours with the free EA download link in your email.</p>
+        </div>
+        <p style="text-align:center;"><span class="chip">GoldBreakoutAI_Free.ex5</span></p>
+      </div>
+    </div>
+    <hr class="hr" style="margin:clamp(48px,6vw,80px) 0;">
+    <div class="cols-2">
+      <div class="rv">
+        <h2 class="sec-title" style="font-size:clamp(24px,3.2vw,36px);margin-bottom:20px;">Free Gold Breakout Backtest</h2>
+        <p class="db">You don't need a live account or any commitment to test this EA thoroughly. The free version is a fully‑functional backtesting tool. Run it on XAUUSD historical data inside the MetaTrader 5 Strategy Tester – that's exactly how we validate every parameter update.</p>
+      </div>
+      <div class="rv" style="--d:.12s">
+        <p class="db">The backtest environment mirrors live conditions with zero financial risk. You can examine every trade, every drawdown, and every explosive run before deciding if this asymmetric approach suits your risk appetite.</p>
+        <p class="db"><button class="linkbtn" data-form-open="freeForm" data-form-btn="freeBtn">Request the free EA</button> and start backtesting in minutes.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient">Risk Managed, Not Eliminated</h2>
-<div class="grid md:grid-cols-2 gap-8">
-<div class="card"><h3 class="text-2xl font-bold text-primary mb-4">Equity Floor</h3><p class="text-secondary">Hard stop‑loss for your entire account. Protects against catastrophic drawdowns.</p></div>
-<div class="card"><h3 class="text-2xl font-bold text-primary mb-4">Order Slicing</h3><p class="text-secondary">Large positions split automatically for smooth execution.</p></div>
-</div>
+<!-- ============ 04 · FOUNDER ============ -->
+<section id="founder" class="sec founder">
+  <div class="wrap">
+    <div class="sec-head rv" style="max-width:760px;margin-left:auto;margin-right:auto;text-align:center;">
+      <p class="sec-kick" style="justify-content:center;"><span class="no">04</span> Founder</p>
+      <h2 class="sec-title"><span class="mask"><span>A Personal Note from the Founder</span></span></h2>
+    </div>
+    <div class="letter rv" id="letterBox">
+      <p class="db">My nickname is Lok, I'm from a country where jobs don't pay well. The system pushes bright, hard‑working people to emigrate. I stayed. I believe financial markets—approached with mathematical rigor—can be a solution for this.</p>
+      <p class="db">This EA was built out of necessity. I needed a capital weapon that could generate asymmetric returns: risking small to capture large. I can't afford to win 51% of the time by tiny percentages. I need the big runners – the 5,000, 10,000, 20,000, ‑point surges, <strong>up or down</strong>.</p>
+      <p class="db">I sell this EA to accelerate my own capital growth and to fund my next AI creation. When you buy it, you're not just buying a tool—you're betting on a creator who is still climbing, just like you. A website without marketing is just a dead zone so I will be marketing myself and my creations on Youtube and Social Media. Stay tuned.</p>
+      <span class="sig">— Lok</span><div class="clearfix"></div>
+    </div>
+  </div>
 </section>
 
-<section id="backtest" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-6 text-gradient">Real Backtest Results</h2>
-<p class="text-secondary mb-12 max-w-2xl mx-auto">Default parameters on XAUUSD. Notice the steep climbs and visible drawdowns – that's the asymmetry.</p>
-<div class="grid md:grid-cols-2 gap-8">
-<div class="card p-4"><a href="https://github.com/loktari/goldbreakout/blob/main/backtest1.png?raw=true" target="_blank"><img src="https://github.com/loktari/goldbreakout/blob/main/backtest1.png?raw=true" alt="Backtest 1" class="w-full h-auto rounded-lg" loading="lazy"></a><p class="text-xs text-secondary mt-3">Backtest results</p></div>
-<div class="card p-4"><a href="https://github.com/loktari/goldbreakout/blob/main/backtest2.png?raw=true" target="_blank"><img src="https://github.com/loktari/goldbreakout/blob/main/backtest2.png?raw=true" alt="Backtest 2" class="w-full h-auto rounded-lg" loading="lazy"></a><p class="text-xs text-secondary mt-3">Balance/Equity curve – multi‑year run.</p></div>
-</div>
+<!-- ============ 05 · FEATURES ============ -->
+<section id="features" class="sec white">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">05</span> Under the Hood</p>
+      <h2 class="sec-title"><span class="mask"><span>Core Features</span></span></h2>
+    </div>
+    <figure class="figw rv" style="max-width:1000px;">
+      <div class="iw"><img src="https://raw.githubusercontent.com/loktari/goldbreakout/main/core.jpg" alt="Core Features" loading="lazy"></div>
+      <figcaption><span>Core features overview</span><b>IMG</b></figcaption>
+    </figure>
+  </div>
 </section>
 
-<section id="pricing" class="py-24 px-6 max-w-6xl mx-auto border-t border-[var(--card-border)] text-center reveal">
-<h2 class="text-4xl font-bold mb-6 text-gradient">Get the Unlocked Accelerator</h2>
-<div class="max-w-md mx-auto">
-<div class="card" style="border-color:var(--accent);box-shadow:0 0 60px -10px rgba(212,175,55,0.4);">
-<div class="text-xs text-secondary uppercase tracking-widest mb-2">Full Version — One-Time</div>
-<h3 class="text-3xl font-bold text-primary mb-4">The Gold Edition</h3>
-<p class="text-6xl font-bold text-gradient mb-6">$1,500</p>
-<ul class="text-secondary space-y-3 mb-3 text-left"><li>✓ Live trading & full input control</li><li>✓ AI integration via Global Variables</li><li>✓ Complete documentation included</li></ul>
-<p class="text-xs text-secondary italic mb-8 text-left">One-time purchase — no recurring fees. Ongoing support & advice: optional paid subscription.</p>
-<button id="buyNowBtn" class="btn-primary w-full">Buy Now – $1,500 USDC</button>
-<div id="contactForm" class="hidden mt-6 w-full text-left">
-<form action="https://formspree.io/f/mkoebero" method="POST">
-<input type="email" name="_replyto" placeholder="Your email address" required class="input-field mb-3">
-<textarea name="message" rows="3" placeholder="Your message or questions..." required class="input-field mb-3"></textarea>
-<label class="flex items-start mb-3 text-sm text-secondary"><input type="checkbox" name="legal_consent" required class="mr-2 mt-0.5"><span>I have read and agree to the <a href="#legal" class="accent underline">Terms & Conditions, Privacy Policy, and Disclaimer</a>. I acknowledge that by completing the purchase, I will lose my 14‑day right of withdrawal under EU law once the digital product is delivered.</span></label>
-<input type="hidden" name="_subject" value="GoldBreakout AI Purchase Inquiry">
-<button type="submit" class="btn-primary w-full">Send Inquiry</button>
-</form>
-<p class="text-xs text-secondary mt-3 text-center italic">I will get back to you within 24 hours with payment instructions and the unlocked EA.</p>
-</div>
-</div>
-</div>
+<!-- ============ 06 · MT5 + RISK ============ -->
+<section id="mt5" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">06</span> Platform &amp; Protection</p>
+      <h2 class="sec-title"><span class="mask"><span>Gold Breakout EA MT5</span></span></h2>
+    </div>
+    <div class="cols-2">
+      <div class="rv">
+        <p class="db">GoldBreakoutAI is built exclusively for MetaTrader 5, taking full advantage of its advanced backtesting engine, multi‑threaded optimization, and robust execution. The EA runs natively as an .ex5 file – no DLLs, no external dependencies.</p>
+        <p class="db">Whether you're running it on a local machine or a VPS, the EA is optimised for low latency and reliable 24/5 operation. The free version locks to the Strategy Tester, while the Full version unlocks live trading on any MT5 account (hedging or netting).</p>
+      </div>
+      <div class="rv" style="--d:.12s">
+        <p class="db">Installation is simple: drop the file into the Experts folder, restart MT5, and you're ready. Complete documentation is provided with the Full version.</p>
+        <p style="margin:16px 0 30px;"><span class="chip">GoldBreakoutAI_Full.ex5</span>&nbsp; <span class="chip">no DLLs</span>&nbsp; <span class="chip">24/5</span></p>
+        <h3 class="sec-title" style="font-size:clamp(21px,2.4vw,27px);margin-bottom:18px;">Risk Managed, Not Eliminated</h3>
+        <div class="panel" style="margin-bottom:14px;"><span class="tag">Floor One</span><h3>Equity Floor</h3><p>Hard stop‑loss for your entire account. Protects against catastrophic drawdowns.</p></div>
+        <div class="panel"><span class="tag">Floor Two</span><h3>Order Slicing</h3><p>Large positions split automatically for smooth execution.</p></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="faq" class="py-24 px-6 max-w-3xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient">Frequently Asked Questions</h2>
-<div class="space-y-4">
-<details class="card" style="padding:0;"><summary><span>Why is the free version backtest‑only?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">So you can thoroughly evaluate the strategy with zero risk. The free EA is identical to the paid one in logic, but hard‑coded to refuse live orders. You can test every scenario in the MT5 Strategy Tester before deciding to upgrade.</p></div></details>
-<details class="card" style="padding:0;"><summary><span>Can I run the free EA on a demo account?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">No – the free version will not trade on any live chart, demo or real. It is designed exclusively for the Strategy Tester.</p></div></details>
-<details class="card" style="padding:0;"><summary><span>What's the difference between Free and Full?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">The free version has the full breakout logic but is restricted to backtesting; only the regime preset and risk sizing are adjustable. The Full version is a one-time purchase that unlocks live trading, full input customization, and the Global Variable interface for AI integration.</p></div></details>
-<details class="card" style="padding:0;"><summary><span>Can I use my own AI agent?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">Yes – with the Full version, the EA exposes a real‑time parameter bridge via Global Variables. You (or your AI) can push new values for trailing stop, breakeven, offset, etc. Full documentation is provided after purchase.</p></div></details>
-<details class="card" style="padding:0;"><summary><span>What is your refund policy?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">All sales are final. Please test the free version thoroughly in the Strategy Tester before upgrading.</p></div></details>
-<details class="card" style="padding:0;"><summary><span>Is support included with the Full version?</span><span class="chevron">+</span></summary><div class="content pb-6"><p class="text-secondary text-sm">The Full version is a one-time purchase and includes complete documentation. Ongoing support and advice — installation help, configuration guidance, troubleshooting — are available as a separate paid subscription. Contact me through the website for current terms.</p></div></details>
-</div>
+<!-- ============ 07 · RESULTS (dark) ============ -->
+<section id="results" class="sec dark">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">07</span> Evidence</p>
+      <h2 class="sec-title"><span class="mask"><span>Real Backtest Results</span></span></h2>
+      <p class="db" style="margin-top:18px;">Default parameters on XAUUSD. Notice the steep climbs and visible drawdowns – that's the asymmetry.</p>
+    </div>
+    <div class="figs">
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest1.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest1.png" alt="Backtest 1" loading="lazy"></div>
+        </a>
+        <figcaption><span>Backtest results</span><b>Fig. 01</b></figcaption>
+      </figure>
+      <figure class="figw rv" style="--d:.12s">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest2.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest2.png" alt="Backtest 2" loading="lazy"></div>
+        </a>
+        <figcaption><span>Balance/Equity curve – multi‑year run.</span><b>Fig. 02</b></figcaption>
+      </figure>
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest3.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest3.png" alt="Backtest 3" loading="lazy"></div>
+        </a>
+        <figcaption><span>Backtest report</span><b>Fig. 03</b></figcaption>
+      </figure>
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest4.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest4.png" alt="Backtest 4" loading="lazy"></div>
+        </a>
+        <figcaption><span>Balance/Equity curve – multi‑year run.</span><b>Fig. 04</b></figcaption>
+      </figure>
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest5.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest5.png" alt="Backtest 5" loading="lazy"></div>
+        </a>
+        <figcaption><span>Backtest report</span><b>Fig. 05</b></figcaption>
+      </figure>
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest6.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest6.png" alt="Backtest 6" loading="lazy"></div>
+        </a>
+        <figcaption><span>Backtest report</span><b>Fig. 06</b></figcaption>
+      </figure>
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest7.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest7.png" alt="Backtest 7" loading="lazy"></div>
+        </a>
+        <figcaption><span>Balance/Equity curve</span><b>Fig. 07</b></figcaption>
+      </figure>
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest8.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest8.png" alt="Backtest 8" loading="lazy"></div>
+        </a>
+        <figcaption><span>Backtest report</span><b>Fig. 08</b></figcaption>
+      </figure>
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest9.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest9.png" alt="Backtest 9" loading="lazy"></div>
+        </a>
+        <figcaption><span>Balance/Equity curve</span><b>Fig. 09</b></figcaption>
+      </figure>
+      <figure class="figw rv">
+        <a href="https://github.com/loktari/goldbreakout/blob/main/backtest10.png?raw=true" target="_blank" rel="noopener">
+          <div class="iw"><img src="backtest10.png" alt="Backtest 10" loading="lazy"></div>
+        </a>
+        <figcaption><span>Balance/Equity curve – multi‑year run.</span><b>Fig. 10</b></figcaption>
+      </figure>
+    </div>
+    <div class="res-notes">
+      <div class="panel rv">
+        <span class="tag">About these results</span>
+        <p>These screenshots are for illustration — they are real backtests executed with the system. Different risk% and volume modes were used to experiment and to display what it can do. With the right settings, it can be used to pass prop firm tests — or run as a high-risk, high-reward system.</p>
+      </div>
+      <div class="panel rv" style="--d:.12s">
+        <span class="tag">Regime &amp; presets</span>
+        <p>The profitable regime started in October 2023. There are currently 2 presets for 2 regimes: <strong>Loose</strong> (strong bullrun) and <strong>Tight</strong> (volatile, both ways). The current optimal preset is <strong>Tight</strong>.</p>
+        <p>The market is cyclical — a strong bullrun will return. As of December 2026, there is still time until energy drops to critical levels for this EA strategy. When the market reaches a low-energy regime (consolidation), avoid it: low-energy conditions require another EA/strategy.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="legal" class="py-24 px-6 max-w-4xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient">Legal & Compliance</h2>
-<div class="space-y-4 text-secondary text-sm">
-<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary">Disclaimer</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
-<p><strong class="text-primary">GoldBreakout AI is a software tool, not an investment advisor.</strong></p>
-<p>The content on this website is for informational purposes only and does not constitute financial, investment, tax, or legal advice. No representation is being made that any account will or is likely to achieve profits or losses similar to those discussed or shown in backtests. <strong class="text-primary">Past performance is not indicative of future results.</strong></p>
-<p>Trading foreign exchange on margin involves a high degree of risk and may not be suitable for all investors. You could lose all of your capital. You should consider your financial situation, risk tolerance, and experience before using any automated trading software.</p>
-<p>GoldBreakout AI is provided "as‑is" without any warranty of any kind, either express or implied, including but not limited to the implied warranties of merchantability or fitness for a particular purpose. The developer assumes no responsibility or liability for any trading losses, data inaccuracies, or any other damages arising from the use of this software. You assume full responsibility for all trading decisions and outcomes.</p>
-<p>The "Free Backtest‑Only Version" is strictly limited to the Strategy Tester and will not execute live trades.</p>
-</div></details>
-<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary">Privacy Policy</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
-<p>GoldBreakout AI ("we," "us," "our") is committed to protecting your privacy. This Privacy Policy explains how we handle the personal information you provide through our website.</p>
-<p><strong>Data Collection:</strong> When you submit the contact form on our "Buy Now" page, we collect your email address and any message you choose to send. This data is transmitted via <a href="https://formspree.io" class="accent underline" target="_blank">Formspree</a> (a third‑party service) and forwarded to us.</p>
-<p><strong>Purpose:</strong> We use your email address solely to respond to your inquiry, provide payment instructions, and deliver the purchased software. We do not use it for marketing or promotional communications without your explicit consent.</p>
-<p><strong>Storage and Processing:</strong> Your data is hosted on Formspree's servers in the United States. Formspree's privacy practices can be found <a href="https://formspree.io/legal/privacy-policy/" class="accent underline" target="_blank">here</a>.</p>
-<p><strong>Your Rights (GDPR):</strong> If you are a resident of the European Union, you have the right to access, rectify, or erase your personal data. To exercise these rights, please contact us at <a href="mailto:lordkahmah@gmail.com" class="accent underline">lordkahmah@gmail.com</a> or simply reply to any communication we send you. We will process your request within 30 days.</p>
-<p><strong>Consent:</strong> By submitting the contact form and checking the consent box, you agree to the collection and processing of your data as described in this policy.</p>
-<p>We do not sell, share, or rent your personal information to anyone else.</p>
-</div></details>
-<details class="card" style="padding:0;"><summary><span class="text-lg font-semibold text-primary">Terms and Conditions</span><span class="chevron">+</span></summary><div class="content pb-6 space-y-3">
-<p>By downloading, purchasing, or using GoldBreakout AI (the "Software"), you agree to be bound by these Terms and Conditions. If you do not agree, do not use the Software.</p>
-<p><strong>License:</strong> Upon purchase, you are granted a non‑exclusive, non‑transferable, lifetime license to use the Software on one personal trading account (or unlimited accounts, depending on the product you purchased). You may not sublicense, resell, lease, or redistribute the Software without prior written permission.</p>
-<p><strong>Intellectual Property:</strong> All code, documentation, algorithms, and associated materials are the exclusive property of GoldBreakout AI. You may not decompile, reverse‑engineer, or attempt to extract the source code from the compiled executable files.</p>
-<p><strong>Refund Policy:</strong> All sales are final. We do not offer refunds. Please use the free backtest‑only version to thoroughly evaluate the Software before purchase.</p>
-<p><strong>Withdrawal Right (EU consumers):</strong> Under EU consumer law, you have a right to withdraw from a distance contract within 14 days. However, because the Software consists of digital content that is delivered immediately after purchase, you will lose that right once the files are made available to you. By checking the consent box on the order form, you explicitly acknowledge and agree to the immediate delivery of the digital content and the consequent loss of your withdrawal right.</p>
-<p><strong>Limitation of Liability:</strong> In no event will GoldBreakout AI or its developer be liable for any direct, indirect, incidental, special, or consequential damages arising out of or in connection with the use or performance of the Software, including but not limited to trading losses, loss of profit, or data corruption. This limitation applies even if we have been advised of the possibility of such damages.</p>
-<p><strong>Governing Law:</strong> These Terms shall be governed by and construed in accordance with the laws of the European Union. Any dispute arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the courts of the user's domicile within the European Union.</p>
-</div></details>
-</div>
+<!-- ============ 08 · PRICING ============ -->
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">08</span> License</p>
+      <h2 class="sec-title"><span class="mask"><span>Get the Unlocked Accelerator</span></span></h2>
+    </div>
+    <div class="price-stage">
+      <div class="price-side rv">
+        <p class="serif-note">The same logic you just backtested for free — released from the Strategy Tester for live trading.</p>
+        <p class="db">The Full version unlocks live trading on any MT5 account (hedging or netting), with full input customization and the Global Variable interface for AI integration.</p>
+        <p style="margin-top:20px;"><span class="chip">GoldBreakoutAI_Full.ex5</span>&nbsp; <span class="chip">hedging &amp; netting</span></p>
+        <div style="border-left:3px solid var(--acc);background:var(--acc-soft);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:26px;">
+          <p style="font-family:var(--pm);font-size:9.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:8px;">Free vs Full —</p>
+          <p style="font-size:13.5px;line-height:1.7;color:var(--ink2);margin:0;font-style:italic;">The free version has the full breakout logic but is restricted to backtesting; only the regime preset and risk sizing are adjustable. The Full version is a one-time purchase that unlocks live trading, full input customization, and the Global Variable interface for AI integration.</p>
+        </div>
+      </div>
+      <div class="pricecard rv" style="--d:.12s">
+        <div class="tier">Full Version — One-Time</div>
+        <h3>The Gold Edition</h3>
+        <div id="priceNum">$1,500</div>
+        <div style="width:52px;height:3px;background:var(--acc);margin:0 0 14px;"></div>
+        <div class="psub">USDC · one-time payment</div>
+        <ul class="checks">
+          <li>Live trading &amp; full input control</li>
+          <li>AI integration via Global Variables</li>
+          <li>Complete documentation included</li>
+        </ul>
+        <p class="fine">One-time purchase — no recurring fees. Ongoing support &amp; advice: optional paid subscription.</p>
+        <button id="buyBtn" class="btn solid wide magnetic" data-label="Buy Now – $1,500 USDC" data-form="buyForm">Buy Now – $1,500 USDC</button>
+        <div id="buyForm" class="formshell">
+          <form action="https://formspree.io/f/mkoebero" method="POST">
+            <input type="email" name="_replyto" placeholder="Your email address" required class="fld" style="margin-bottom:12px;">
+            <textarea name="message" rows="3" placeholder="Your message or questions..." required class="fld" style="margin-bottom:4px;"></textarea>
+            <input type="hidden" name="_subject" value="GoldBreakout AI Purchase Inquiry">
+            <label class="consent"><input type="checkbox" name="legal_consent" required><span>I have read and agree to the <a href="#legal">Terms &amp; Conditions, Privacy Policy, and Disclaimer</a>. I acknowledge that by completing the purchase, I will lose my 14‑day right of withdrawal under EU law once the digital product is delivered.</span></label>
+            <button type="submit" class="btn solid wide">Send Inquiry</button>
+          </form>
+          <p class="fnote">I will get back to you within 24 hours with payment instructions and the unlocked EA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="install" class="py-24 px-6 max-w-3xl mx-auto border-t border-[var(--card-border)] reveal">
-<h2 class="text-4xl font-bold mb-12 text-center text-gradient">Install Guide</h2>
-<div class="card space-y-6 text-secondary text-sm">
-<div><h3 class="text-xl font-semibold text-primary mb-3">Free Backtest EA</h3>
-<ol class="list-decimal list-inside space-y-2">
-<li><button id="installDownloadBtn" class="accent underline bg-transparent border-none p-0 cursor-pointer text-base font-normal">Request free EA via email</button></li>
-<li>Move to MT5/Experts folder</li>
-<li>Restart MT5, run in Strategy Tester on XAUUSD.</li>
-</ol>
-<div id="installContactForm" class="hidden mt-4 w-full text-left">
-    <form action="https://formspree.io/f/mkoebero" method="POST" class="card" style="padding: 1.5rem; border-color: var(--accent);">
-        <p class="text-sm text-secondary mb-3">Enter your email to receive the free backtest-only EA.</p>
-        <input type="email" name="_replyto" placeholder="your@email.com" required class="input-field mb-3">
-        <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request (Install Guide)">
-        <input type="hidden" name="message" value="Please send me the free backtest EA.">
-        <button type="submit" class="btn-primary w-full">Send Request</button>
-    </form>
-    <p class="text-xs text-secondary mt-3 italic">I will get back to you within 24 hours with the free EA download link in your email.</p>
-</div>
-<p class="mt-3 text-sm" id="install-note">Note: The free EA will <strong>not</strong> work on a live chart – it's exclusively for backtesting.</p></div>
-<div><h3 class="text-xl font-semibold text-primary mb-3">After Purchase</h3><p>You'll receive the unlocked EA (<code>GoldBreakoutAI_Full.ex5</code>) plus complete documentation. Drag onto XAUUSD chart, enable Algo Trading.</p></div>
-</div>
+<!-- ============ 09 · FAQ ============ -->
+<section id="faq" class="sec white">
+  <div class="wrap" style="max-width:900px;">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">09</span> Support</p>
+      <h2 class="sec-title"><span class="mask"><span>Frequently Asked Questions</span></span></h2>
+    </div>
+    <div class="accw rv">
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.01</span><span class="qq">Why is the free version backtest‑only?</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin"><p>So you can thoroughly evaluate the strategy with zero risk. The free EA is identical to the paid one in logic, but hard‑coded to refuse live orders. You can test every scenario in the MT5 Strategy Tester before deciding to upgrade.</p></div></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.02</span><span class="qq">Can I run the free EA on a demo account?</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin"><p>No – the free version will not trade on any live chart, demo or real. It is designed exclusively for the Strategy Tester.</p></div></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.03</span><span class="qq">What's the difference between Free and Full?</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin"><p>The free version has the full breakout logic but is restricted to backtesting; only the regime preset and risk sizing are adjustable. The Full version is a one-time purchase that unlocks live trading, full input customization, and the Global Variable interface for AI integration.</p></div></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.04</span><span class="qq">Can I use my own AI agent?</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin"><p>Yes – with the Full version, the EA exposes a real‑time parameter bridge via Global Variables. You (or your AI) can push new values for trailing stop, breakeven, offset, etc. Full documentation is provided after purchase.</p></div></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.05</span><span class="qq">What is your refund policy?</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin"><p>All sales are final. Please test the free version thoroughly in the Strategy Tester before upgrading.</p></div></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.06</span><span class="qq">Is support included with the Full version?</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin"><p>The Full version is a one-time purchase and includes complete documentation. Ongoing support and advice — installation help, configuration guidance, troubleshooting — are available as a separate paid subscription. Contact me through the website for current terms.</p></div></div></div>
+    </div>
+  </div>
 </section>
 
-<footer class="py-12 px-6 border-t border-[var(--card-border)] text-center text-sm" style="background:var(--footer-bg);color:var(--text-secondary);">
-<p class="mb-2">© 2026 GoldBreakout AI. All rights reserved.</p>
-<p class="max-w-2xl mx-auto opacity-75">Risk warning: Trading forex on margin carries a high level of risk.</p>
-<p class="mt-2"><a href="#legal" class="accent underline">Legal & Compliance</a></p>
-</footer>
+<!-- ============ 10 · LEGAL ============ -->
+<section id="legal" class="sec">
+  <div class="wrap" style="max-width:900px;">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">10</span> Compliance</p>
+      <h2 class="sec-title"><span class="mask"><span>Legal &amp; Compliance</span></span></h2>
+    </div>
+    <div class="accw rv">
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">§ A</span><span class="qq">Disclaimer</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin">
+          <p><strong>GoldBreakout AI is a software tool, not an investment advisor.</strong></p>
+          <p>The content on this website is for informational purposes only and does not constitute financial, investment, tax, or legal advice. No representation is being made that any account will or is likely to achieve profits or losses similar to those discussed or shown in backtests. <strong>Past performance is not indicative of future results.</strong></p>
+          <p>Trading foreign exchange on margin involves a high degree of risk and may not be suitable for all investors. You could lose all of your capital. You should consider your financial situation, risk tolerance, and experience before using any automated trading software.</p>
+          <p>GoldBreakout AI is provided "as‑is" without any warranty of any kind, either express or implied, including but not limited to the implied warranties of merchantability or fitness for a particular purpose. The developer assumes no responsibility or liability for any trading losses, data inaccuracies, or any other damages arising from the use of this software. You assume full responsibility for all trading decisions and outcomes.</p>
+          <p>The "Free Backtest‑Only Version" is strictly limited to the Strategy Tester and will not execute live trades.</p>
+        </div></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">§ B</span><span class="qq">Privacy Policy</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin">
+          <p>GoldBreakout AI ("we," "us," "our") is committed to protecting your privacy. This Privacy Policy explains how we handle the personal information you provide through our website.</p>
+          <p><strong>Data Collection:</strong> When you submit the contact form on our "Buy Now" page, we collect your email address and any message you choose to send. This data is transmitted via <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a> (a third‑party service) and forwarded to us.</p>
+          <p><strong>Purpose:</strong> We use your email address solely to respond to your inquiry, provide payment instructions, and deliver the purchased software. We do not use it for marketing or promotional communications without your explicit consent.</p>
+          <p><strong>Storage and Processing:</strong> Your data is hosted on Formspree's servers in the United States. Formspree's privacy practices can be found <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">here</a>.</p>
+          <p><strong>Your Rights (GDPR):</strong> If you are a resident of the European Union, you have the right to access, rectify, or erase your personal data. To exercise these rights, please contact us at <a href="mailto:lordkahmah@gmail.com">lordkahmah@gmail.com</a> or simply reply to any communication we send you. We will process your request within 30 days.</p>
+          <p><strong>Consent:</strong> By submitting the contact form and checking the consent box, you agree to the collection and processing of your data as described in this policy.</p>
+          <p>We do not sell, share, or rent your personal information to anyone else.</p>
+        </div></div></div>
+      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">§ C</span><span class="qq">Terms and Conditions</span><span class="pm2" aria-hidden="true"></span></button>
+        <div class="ab"><div><div class="abin">
+          <p>By downloading, purchasing, or using GoldBreakout AI (the "Software"), you agree to be bound by these Terms and Conditions. If you do not agree, do not use the Software.</p>
+          <p><strong>License:</strong> Upon purchase, you are granted a non‑exclusive, non‑transferable, lifetime license to use the Software on one personal trading account (or unlimited accounts, depending on the product you purchased). You may not sublicense, resell, lease, or redistribute the Software without prior written permission.</p>
+          <p><strong>Intellectual Property:</strong> All code, documentation, algorithms, and associated materials are the exclusive property of GoldBreakout AI. You may not decompile, reverse‑engineer, or attempt to extract the source code from the compiled executable files.</p>
+          <p><strong>Refund Policy:</strong> All sales are final. We do not offer refunds. Please use the free backtest‑only version to thoroughly evaluate the Software before purchase.</p>
+          <p><strong>Withdrawal Right (EU consumers):</strong> Under EU consumer law, you have a right to withdraw from a distance contract within 14 days. However, because the Software consists of digital content that is delivered immediately after purchase, you will lose that right once the files are made available to you. By checking the consent box on the order form, you explicitly acknowledge and agree to the immediate delivery of the digital content and the consequent loss of your withdrawal right.</p>
+          <p><strong>Limitation of Liability:</strong> In no event will GoldBreakout AI or its developer be liable for any direct, indirect, incidental, special, or consequential damages arising out of or in connection with the use or performance of the Software, including but not limited to trading losses, loss of profit, or data corruption. This limitation applies even if we have been advised of the possibility of such damages.</p>
+          <p><strong>Governing Law:</strong> These Terms shall be governed by and construed in accordance with the laws of the European Union. Any dispute arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the courts of the user's domicile within the European Union.</p>
+        </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 · INSTALL ============ -->
+<section id="install" class="sec white">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-kick"><span class="no">11</span> Setup</p>
+      <h2 class="sec-title"><span class="mask"><span>Install Guide</span></span></h2>
+    </div>
+    <div class="cols-2">
+      <div class="panel rv">
+        <span class="tag">Free Backtest EA</span>
+        <ol class="steps">
+          <li><span><button class="linkbtn" id="instBtn" data-label="Request free EA via email" data-form="instForm">Request free EA via email</button></span></li>
+          <li><span>Move to <strong>MT5/Experts</strong> folder</span></li>
+          <li><span>Restart MT5, run in <strong>Strategy Tester</strong> on XAUUSD.</span></li>
+        </ol>
+        <div id="instForm" class="formshell">
+          <form action="https://formspree.io/f/mkoebero" method="POST">
+            <p class="fnote" style="margin:0 0 12px;font-style:normal;">Enter your email to receive the free backtest-only EA.</p>
+            <input type="email" name="_replyto" placeholder="your@email.com" required class="fld" style="margin-bottom:12px;">
+            <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request (Install Guide)">
+            <input type="hidden" name="message" value="Please send me the free backtest EA.">
+            <button type="submit" class="btn solid wide">Send Request</button>
+          </form>
+          <p class="fnote">I will get back to you within 24 hours with the free EA download link in your email.</p>
+        </div>
+        <p class="fnote" style="margin-top:14px;">Note: The free EA will <strong style="color:var(--ink);">not</strong> work on a live chart – it's exclusively for backtesting.</p>
+      </div>
+      <div class="panel rv" style="--d:.12s">
+        <span class="tag">After Purchase</span>
+        <p style="margin-top:6px;font-size:15px;color:var(--ink2);line-height:1.7;">You'll receive the unlocked EA (<span class="chip">GoldBreakoutAI_Full.ex5</span>) plus complete documentation. Drag onto XAUUSD chart, enable <strong style="color:var(--ink);">Algo Trading</strong>.</p>
+        <p style="margin-top:22px;"><a href="#pricing" class="btn solid magnetic">Get Full Access — $1,500</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<div id="stickyMobileCTA"><a href="#pricing" class="btn-primary w-full text-center block">Get Full Access — $1,500</a></div>
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-mark rv">GoldBreakout<i>AI</i></div>
+    <div class="foot-row rv">
+      <span>© 2026 GoldBreakout AI. All rights reserved.</span>
+      <span class="foot-links">
+        <a href="#legal">Legal &amp; Compliance</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://www.youtube.com/@lokbreakoutai" target="_blank" rel="noopener">YouTube</a>
+      </span>
+    </div>
+    <p class="foot-risk rv">Risk warning: Trading forex on margin carries a high level of risk.</p>
+  </div>
+</footer>
+
+<div id="stickyCta"><a href="#pricing" class="btn solid wide">Get Full Access — $1,500</a></div>
 
 <script>
-// Spotlight
-document.addEventListener('mousemove',e=>{const s=document.getElementById('spotlight');s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';});
-// Progress Bar
-window.addEventListener('scroll',()=>{const s=document.documentElement.scrollTop,h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById('progressBar').style.width=(s/h*100)+'%';});
-// Scroll Reveal
-const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-// Smooth accordions
-document.querySelectorAll('details').forEach(d=>{const c=d.querySelector('.content');if(c){c.style.maxHeight='0px';c.style.transition='max-height 0.4s ease';}d.addEventListener('toggle',()=>{if(c){if(d.open)c.style.maxHeight=c.scrollHeight+'px';else c.style.maxHeight='0px';}});});
-// Sticky mobile CTA
-const hero=document.getElementById('home');
-const stickyObs=new IntersectionObserver(e=>{e.forEach(x=>{document.getElementById('stickyMobileCTA').classList.toggle('show',!x.isIntersecting);});},{threshold:0});
-stickyObs.observe(hero);
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE=window.matchMedia('(pointer: fine)').matches;
 
-// ==========================================
-// GA4 COOKIELESS TRACKING HELPER
-// ==========================================
-function trackGA4(eventName, params) {
-    if (typeof gtag === 'function') {
-        gtag('event', eventName, params);
+/* ---------- nav ---------- */
+var nav=$('#nav');
+window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>24);},{passive:true});
+var burger=$('#burger'),mmenu=$('#mmenu');
+burger.addEventListener('click',function(){
+  var open=mmenu.classList.toggle('open');
+  burger.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open?'true':'false');
+});
+mmenu.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click',function(){mmenu.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');});
+});
+
+/* ---------- progress bar ---------- */
+var prog=$('#prog');
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+},{passive:true});
+
+/* ---------- reveals + masks ---------- */
+var io=new IntersectionObserver(function(en){
+  en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+},{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
+$$('.rv,.sec-head,#letterBox,.foot-mark').forEach(function(el){io.observe(el);});
+
+/* ---------- site-wide contour background ---------- */
+(function(){
+  var cv=$('#bgWall');if(!cv)return;
+  var gl=null;
+  try{gl=cv.getContext('webgl',{antialias:false,alpha:false});}catch(e){}
+  if(!gl)return;
+  var vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+  var fs=[
+    'precision highp float;',
+    'uniform vec2 u_res;uniform float u_time;uniform vec2 u_mouse;',
+    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453123);}',
+    'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);',
+    'float a=hash(i);float b=hash(i+vec2(1.0,0.0));float c=hash(i+vec2(0.0,1.0));float d=hash(i+vec2(1.0,1.0));',
+    'return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}',
+    'float fbm(vec2 p){float v=0.0;float a=0.5;mat2 m=mat2(1.62,1.2,-1.2,1.62);',
+    'for(int i=0;i<4;i++){v+=a*noise(p);p=m*p;a*=0.5;}return v;}',
+    'void main(){',
+    'vec2 uv=(gl_FragCoord.xy-0.5*u_res)/u_res.y;',
+    'vec2 m=(u_mouse-0.5*u_res)/u_res.y;',
+    'float t=u_time*0.022;',
+    'vec2 q=vec2(fbm(uv*1.5+t),fbm(uv*1.5+vec2(4.7,2.1)-t*0.8));',
+    'float f=fbm(uv*1.7+q*0.85);',
+    'float dl=abs(fract(f*11.0+0.5)-0.5);',
+    'float line=1.0-smoothstep(0.0,0.085,dl);',
+    'float dl2=abs(fract(f*3.0+0.5)-0.5);',
+    'float line2=1.0-smoothstep(0.0,0.05,dl2);',
+    'vec3 paper=vec3(0.957,0.945,0.918);',
+    'vec3 inkc=vec3(0.09,0.10,0.12);',
+    'vec3 acc=vec3(1.0,0.302,0.0);',
+    'vec3 col=mix(paper,inkc,line*0.20+line2*0.09);',
+    'float dm=length(uv-m);',
+    'col=mix(col,acc,exp(-dm*2.8)*0.07);',
+    'col*=1.0-0.09*dot(uv,uv);',
+    'gl_FragColor=vec4(col,1.0);}'
+  ].join('\n');
+  function shader(type,src){
+    var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){return null;}
+    return s;
+  }
+  var vsh=shader(gl.VERTEX_SHADER,vs),fsh=shader(gl.FRAGMENT_SHADER,fs);
+  var prog=null;
+  if(vsh&&fsh){
+    prog=gl.createProgram();
+    gl.attachShader(prog,vsh);gl.attachShader(prog,fsh);gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))prog=null;
+  }
+  if(!prog){cv.remove();return;}
+  document.body.classList.add('bg-gl');
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var locP=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(locP);
+  gl.vertexAttribPointer(locP,2,gl.FLOAT,false,0,0);
+  var uRes=gl.getUniformLocation(prog,'u_res');
+  var uTime=gl.getUniformLocation(prog,'u_time');
+  var uMouse=gl.getUniformLocation(prog,'u_mouse');
+  var dpr=Math.min(window.devicePixelRatio||1,1.25);
+  var t0=performance.now();
+  var mx=0,my=0,tmx=0,tmy=0;
+  function resize(){
+    cv.width=Math.max(2,Math.round(window.innerWidth*dpr));
+    cv.height=Math.max(2,Math.round(window.innerHeight*dpr));
+    gl.viewport(0,0,cv.width,cv.height);
+    if(RM)draw(t0);
+  }
+  function draw(now){
+    var t=(now-t0)/1000;
+    mx+=(tmx-mx)*0.05;my+=(tmy-my)*0.05;
+    if(tmx===0&&tmy===0){mx=cv.width*0.7;my=cv.height*0.35;}
+    gl.uniform2f(uRes,cv.width,cv.height);
+    gl.uniform1f(uTime,t);
+    gl.uniform2f(uMouse,mx,my);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function loop(now){draw(now);requestAnimationFrame(loop);}
+  window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('pointermove',function(e){
+    tmx=e.clientX*dpr;tmy=cv.height-e.clientY*dpr;
+  },{passive:true});
+  resize();
+  if(RM){draw(t0);}else{requestAnimationFrame(loop);}
+  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();document.body.classList.remove('bg-gl');cv.style.display='none';});
+})();
+
+/* ---------- equity curve chart (hero + edge) ---------- */
+function buildEquityChart(cv,opts){
+  if(!cv)return;
+  opts=opts||{};
+  var ctx=cv.getContext('2d');
+  /* -- drawdown depth: each correction cuts this fraction of its peak (peak-to-trough).
+        0.40 = deep drawdowns (current) - set 0.15 for the old gentle shape -- */
+  var DD_DEPTH=0.40;
+  var APEX=[[0.00,0.05],[0.10,0.18],[0.30,0.40],[0.55,0.66],[0.78,0.88],[0.95,1.00]];
+  var WP=[[0,APEX[0][1]]],RUNS=[],ltV=APEX[0][1],ltT=0;
+  for(var i=1;i<APEX.length;i++){
+    var at=APEX[i][0],av=APEX[i][1];
+    if(av-ltV>=0.15)RUNS.push([ltT,at]);
+    WP.push([at,av]);
+    if(i<APEX.length-1){
+      var tv=av*(1-DD_DEPTH);
+      var tt=at+0.06;
+      WP.push([tt,tv]);
+      ltV=tv;ltT=tt;
     }
+  }
+  function valAt(t){
+    for(var i=0;i<WP.length-1;i++){
+      if(t>=WP[i][0]&&t<=WP[i+1][0]){
+        var f=(t-WP[i][0])/(WP[i+1][0]-WP[i][0]);
+        return WP[i][1]+(WP[i+1][1]-WP[i][1])*f;
+      }
+    }
+    return WP[WP.length-1][1];
+  }
+  function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+  var N=170,pts=[];
+  for(var i=0;i<N;i++){
+    var t=i/(N-1);
+    var isRun=false;
+    for(var r=0;r<RUNS.length;r++){if(t>=RUNS[r][0]&&t<=RUNS[r][1])isRun=true;}
+    var amp=isRun?0.004:0.013;
+    pts.push({x:t,v:valAt(t)+(rnd(i)-0.5)*amp,run:isRun});
+  }
+  function size(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=cv.clientWidth||600,hh=cv.clientHeight||300;
+    cv.width=Math.round(w*dpr);cv.height=Math.round(hh*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function Y(v,hh,base){return base-v*(base-16);}
+  function drawFrame(pr){
+    var w=cv.clientWidth||600,hh=cv.clientHeight||300;
+    ctx.clearRect(0,0,w,hh);
+    var base=hh-24;
+    ctx.strokeStyle='rgba(23,26,31,.08)';ctx.lineWidth=1;
+    for(var gy=1;gy<=4;gy++){var yy=Math.round(base-(base-16)*gy/4)+0.5;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();}
+    ctx.strokeStyle='rgba(23,26,31,.35)';
+    ctx.beginPath();ctx.moveTo(0,base+0.5);ctx.lineTo(w,base+0.5);ctx.stroke();
+    if(opts.baseline){
+      ctx.fillStyle='rgba(23,26,31,.45)';
+      ctx.font='500 9px "IBM Plex Mono",monospace';
+      ctx.textAlign='left';
+      ctx.fillText('EQUITY \u2014 SCHEMATIC',2,base+15);
+    }
+    var revX=pr*w;
+    ctx.save();
+    ctx.beginPath();ctx.rect(0,0,revX,hh);ctx.clip();
+    var grad=ctx.createLinearGradient(0,16,0,base);
+    grad.addColorStop(0,'rgba(255,77,0,.20)');
+    grad.addColorStop(1,'rgba(255,77,0,.02)');
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x*w,Y(pts[0].v,hh,base));
+    for(var i=1;i<N;i++)ctx.lineTo(pts[i].x*w,Y(pts[i].v,hh,base));
+    ctx.lineTo(w,base);ctx.lineTo(0,base);ctx.closePath();
+    ctx.fillStyle=grad;ctx.fill();
+    ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.strokeStyle='#171A1F';ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x*w,Y(pts[0].v,hh,base));
+    for(var i=1;i<N;i++)ctx.lineTo(pts[i].x*w,Y(pts[i].v,hh,base));
+    ctx.stroke();
+    ctx.strokeStyle='#FF4D00';ctx.lineWidth=2.8;
+    for(var r=0;r<RUNS.length;r++){
+      ctx.beginPath();
+      var started=false;
+      for(var i=0;i<N;i++){
+        var tt2=pts[i].x;
+        if(tt2>=RUNS[r][0]&&tt2<=RUNS[r][1]){
+          var px=tt2*w,py=Y(pts[i].v,hh,base);
+          if(!started){ctx.moveTo(px,py);started=true;}else{ctx.lineTo(px,py);}
+        }
+      }
+      if(started)ctx.stroke();
+    }
+    if(opts.ann&&revX>=0.90*w){
+      var aT=0.90,aV=valAt(aT);
+      var ax=aT*w,ay=Y(aV,hh,base);
+      ctx.fillStyle='#FF4D00';
+      ctx.beginPath();ctx.arc(ax,ay,3.4,0,Math.PI*2);ctx.fill();
+      ctx.font='600 10.5px "IBM Plex Mono",monospace';
+      ctx.textAlign='center';
+      ctx.fillText(opts.annText||'monster run',Math.min(ax,w-52),ay-12);
+    }
+    ctx.restore();
+    if(pr<1&&pr>0){
+      var hi=Math.min(N-1,Math.floor(pr*(N-1)));
+      var hx=pts[hi].x*w,hy=Y(pts[hi].v,hh,base);
+      ctx.fillStyle='rgba(255,77,0,.25)';
+      ctx.beginPath();ctx.arc(hx,hy,7,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#FF4D00';
+      ctx.beginPath();ctx.arc(hx,hy,3.6,0,Math.PI*2);ctx.fill();
+    }
+  }
+  size();
+  window.addEventListener('resize',function(){size();drawFrame(1);},{passive:true});
+  drawFrame(0);
+  var started=false;
+  new IntersectionObserver(function(en,ob){
+    if(en[0].isIntersecting&&!started){
+      started=true;ob.disconnect();
+      if(RM){drawFrame(1);return;}
+      var t0=performance.now();
+      var anim=function(now){
+        var p=Math.min((now-t0)/1900,1);
+        drawFrame(1-Math.pow(1-p,2));
+        if(p<1)requestAnimationFrame(anim);
+      };
+      requestAnimationFrame(anim);
+    }
+  },{threshold:0.35}).observe(cv);
+}
+buildEquityChart($('#heroCurve'),{baseline:false,ann:false});
+buildEquityChart($('#skewCv'),{baseline:true,ann:true,annText:'monster run'});
+
+/* ---------- count-ups ---------- */
+$$('[data-count]').forEach(function(el){
+  var target=parseInt(el.dataset.count,10);
+  var suffix=el.dataset.suffix||'';
+  if(RM){el.textContent=(el.dataset.prefix||'')+target.toLocaleString('en-US')+suffix;return;}
+  var done=false;
+  new IntersectionObserver(function(en,ob){
+    if(en[0].isIntersecting&&!done){
+      done=true;ob.disconnect();
+      var t0=performance.now(),dur=1400;
+      var s=function(now){
+        var p=Math.min((now-t0)/dur,1);
+        var e=1-Math.pow(1-p,4);
+        el.textContent=(el.dataset.prefix||'')+Math.round(target*e).toLocaleString('en-US')+suffix;
+        if(p<1)requestAnimationFrame(s);
+      };
+      requestAnimationFrame(s);
+    }
+  },{threshold:0.6}).observe(el);
+});
+(function(){
+  var el=$('#priceNum');if(!el)return;
+  if(RM){el.textContent='$1,500';return;}
+  var done=false;
+  new IntersectionObserver(function(en,ob){
+    if(en[0].isIntersecting&&!done){
+      done=true;ob.disconnect();
+      var t0=performance.now(),dur=1400;
+      var s=function(now){
+        var p=Math.min((now-t0)/dur,1);
+        var e=1-Math.pow(1-p,4);
+        el.textContent='$'+Math.round(1500*e).toLocaleString('en-US');
+        if(p<1)requestAnimationFrame(s);
+      };
+      requestAnimationFrame(s);
+    }
+  },{threshold:0.5}).observe(el);
+})();
+
+/* ---------- forms ---------- */
+function setForm(btn,shell,open){
+  shell.classList.toggle('open',open);
+  if(btn)btn.textContent=open?'Close Form':(btn.dataset.label||btn.textContent);
+}
+$$('[data-form]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var shell=document.getElementById(btn.dataset.form);
+    if(shell)setForm(btn,shell,!shell.classList.contains('open'));
+  });
+});
+$$('[data-form-open]').forEach(function(link){
+  link.addEventListener('click',function(){
+    var shell=document.getElementById(link.dataset.formOpen);
+    var btn=link.dataset.formBtn?document.getElementById(link.dataset.formBtn):null;
+    if(shell){
+      setForm(btn,shell,true);
+      shell.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
+    }
+  });
+});
+
+/* ---------- accordions ---------- */
+$$('.accw').forEach(function(acc){
+  acc.querySelectorAll('.ah').forEach(function(head){
+    head.addEventListener('click',function(){
+      var item=head.parentElement;
+      var isOpen=item.classList.contains('open');
+      acc.querySelectorAll('.ai.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.ah').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){item.classList.add('open');head.setAttribute('aria-expanded','true');}
+    });
+  });
+});
+
+/* ---------- magnetic buttons ---------- */
+if(FINE&&!RM){
+  $$('.magnetic').forEach(function(btn){
+    btn.addEventListener('mousemove',function(e){
+      var r=btn.getBoundingClientRect();
+      var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+      btn.style.transform='translate('+dx*0.14+'px,'+dy*0.22+'px)';
+    });
+    btn.addEventListener('mouseleave',function(){
+      btn.style.transition='transform .5s cubic-bezier(.16,1,.3,1)';
+      btn.style.transform='';
+      setTimeout(function(){btn.style.transition='';},500);
+    });
+  });
 }
 
-// Track Form Submissions (The actual conversions!)
-document.querySelectorAll('form').forEach(form => {
-    form.addEventListener('submit', function() {
-        const subjectInput = this.querySelector('input[name="_subject"]');
-        const subject = subjectInput ? subjectInput.value : '';
-        if (subject.includes('Purchase')) {
-            trackGA4('submit_paid_inquiry', {
-                'event_category': 'conversion',
-                'event_label': 'Paid Form Submitted',
-                'value': 1500,
-                'currency': 'USD'
-            });
-        } else {
-            trackGA4('submit_free_request', {
-                'event_category': 'conversion',
-                'event_label': 'Free EA Form Submitted'
-            });
-        }
+/* ---------- ticker ---------- */
+(function(){
+  var rail=$('#tickRail');
+  if(rail)rail.innerHTML+=rail.innerHTML;
+})();
+
+/* ---------- sticky mobile CTA ---------- */
+(function(){
+  var hero=$('#home'),cta=$('#stickyCta');
+  if(!hero||!cta||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(en){
+    cta.classList.toggle('show',!en[0].isIntersecting&&window.innerWidth<=920);
+  },{threshold:0}).observe(hero);
+  window.addEventListener('scroll',function(){
+    if(window.innerWidth>920)cta.classList.remove('show');
+  },{passive:true});
+})();
+
+})();
+</script>
+<script>
+(function(){
+  function trackGA4(n,p){if(typeof gtag==='function')gtag('event',n,p);}
+  document.querySelectorAll('form').forEach(function(form){
+    form.addEventListener('submit',function(){
+      var s=this.querySelector('input[name="_subject"]');
+      var subject=s?s.value:'';
+      if(subject.indexOf('Purchase')>-1){trackGA4('submit_paid_inquiry',{event_category:'conversion',event_label:'Paid Form Submitted',value:1500,currency:'USD'});}
+      else{trackGA4('submit_free_request',{event_category:'conversion',event_label:'Free EA Form Submitted'});}
     });
-});
-
-// Buy form toggle + Track
-document.getElementById('buyNowBtn').addEventListener('click',function(){
-    trackGA4('click_buy_inquiry', {
-        'event_category': 'engagement',
-        'event_label': 'Buy $1500 Button'
-    });
-    const f=document.getElementById('contactForm');
-    f.classList.toggle('hidden');
-    this.textContent=f.classList.contains('hidden')?'Buy Now – $1,500 USDC':'Close Form';
-});
-
-// Free EA form toggle (Main Section) + Track
-document.getElementById('freeDownloadBtn').addEventListener('click',function(){
-    trackGA4('click_free_ea', { 'event_label': 'Main Section Button' });
-    const f=document.getElementById('freeContactForm');
-    f.classList.toggle('hidden');
-    this.textContent=f.classList.contains('hidden')?'Get Free EA via Email':'Close Form';
-});
-
-// Free EA form toggle (Hero / Text Links) + Track
-function toggleFreeForm(e){
-    if(e && e.preventDefault) e.preventDefault();
-    trackGA4('click_free_ea', { 'event_label': e.target.id || e.target.textContent.trim() });
-    const freeSection = document.getElementById('free');
-    const f = document.getElementById('freeContactForm');
-    const btn = document.getElementById('freeDownloadBtn');
-    if(freeSection) freeSection.scrollIntoView({behavior: 'smooth'});
-    setTimeout(() => {
-        if(f.classList.contains('hidden')) {
-            f.classList.remove('hidden');
-            if(btn) btn.textContent = 'Close Form';
-        }
-    }, 600);
-}
-
-// Free EA form toggle (Install Section) + Track
-document.getElementById('installDownloadBtn').addEventListener('click',function(){
-    trackGA4('click_free_ea', { 'event_label': 'Install Guide Link' });
-    const f=document.getElementById('installContactForm');
-    f.classList.toggle('hidden');
-    this.textContent=f.classList.contains('hidden')?'Request free EA via email':'Close Form';
-});
-
-// Smooth scroll
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-    a.addEventListener('click',function(e){
-        if(!this.getAttribute('onclick')) {
-            e.preventDefault();
-            const t=document.querySelector(this.getAttribute('href'));
-            if(t) t.scrollIntoView({behavior:'smooth'});
-        }
-    });
-});
-
-// Mobile menu
-function closeMobileMenu(){document.getElementById('mobileDropdown').classList.remove('open');}
-document.addEventListener('click',function(e){
-    const topNav=document.getElementById('topNav');
-    const mobileDropdown=document.getElementById('mobileDropdown');
-    if(topNav && mobileDropdown && !topNav.contains(e.target) && mobileDropdown.classList.contains('open')){
-        closeMobileMenu();
-    }
-});
+  });
+  var buy=document.getElementById('buyBtn');
+  if(buy)buy.addEventListener('click',function(){trackGA4('click_buy_inquiry',{event_category:'engagement',event_label:'Buy $1500 Button'});});
+  ['freeBtn','instBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){trackGA4('click_free_ea',{event_label:id});});});
+})();
 </script>
 </body>
 </html>
