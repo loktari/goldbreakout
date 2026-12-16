@@ -142,6 +142,7 @@ body.hgl-on .hv-fallback{display:none;}
 .hv-stat span{display:block;font-family:var(--pm);font-size:13.65px;line-height:1.6;color:var(--mut);}
 @media(max-width:1196px){
   .hero-copy{grid-column:1/-1;}
+  .hero-grid{grid-template-columns:1fr;}
   .hero-visual{grid-column:1/-1;margin-top:44.2px;}
   .hv-stat{left:15.6px;bottom:-26px;width:min(364px,80%);}
 }
@@ -337,6 +338,8 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 /* nav youtube (added 2026-12-16) */
 .nav-yt{display:flex;align-items:center;justify-content:center;color:var(--ink2);transition:color .2s;flex:none;}
 .nav-yt:hover{color:var(--acc);}
+/* mobile hero title fix (2026-12-16): 44px proven-fit size on small phones; 12-col grid collapses to 1 col in the 1196px MQ (gap-sum was the 343px floor) */
+@media(max-width:640px){h1.bigtitle{font-size:44px;}}
 </style>
 </head>
 <body>
@@ -354,7 +357,6 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
       <span>by Lok · Gold Edition</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#home" class="nav-link">Home</a>
       <a href="#strategy" class="nav-link">Strategy</a>
       <a href="#free" class="nav-link">Free Build</a>
       <a href="#results" class="nav-link">Results</a>
@@ -369,7 +371,6 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 </header>
 
 <div id="mmenu">
-  <a href="#home">Home</a>
   <a href="#strategy">Strategy</a>
   <a href="#free">Free Build</a>
   <a href="#founder">Founder</a>
