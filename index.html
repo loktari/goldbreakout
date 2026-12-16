@@ -127,8 +127,9 @@ h1.bigtitle i{font-style:normal;color:var(--acc);}
 .btnrow{display:flex;gap:15.6px;flex-wrap:wrap;margin-top:39px;}
 /* hero visual */
 .hero-visual{grid-column:8/13;position:relative;}
-.hv-panel{position:relative;border:1.3px solid var(--line);border-radius:20.8px;overflow:hidden;aspect-ratio:4/3.6;background:var(--card);box-shadow:0 31.2px 91px rgba(23,26,31,.14);}
-#heroCurve{position:absolute;inset:0;width:100%;height:100%;}
+.hv-panel{position:relative;display:flex;flex-direction:column;border:1.3px solid var(--line);border-radius:20.8px;overflow:hidden;aspect-ratio:4/3.6;background:var(--card);box-shadow:0 31.2px 91px rgba(23,26,31,.14);}
+#heroCurve,#consCurve{position:relative;flex:1 1 50%;width:100%;min-height:0;display:block;}
+#consCurve{border-top:1.3px solid var(--line);}
 .hv-fallback{position:absolute;inset:0;background-image:radial-gradient(rgba(23,26,31,.16) 1.3px,transparent 1.3px);background-size:28.6px 28.6px;}
 body.hgl-on .hv-fallback{display:none;}
 .hv-hud{position:absolute;font-family:var(--pm);font-size:11.7px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);background:rgba(251,250,247,.82);backdrop-filter:blur(7.8px);border:1.3px solid var(--line);border-radius:9.1px;padding:7.8px 13px;display:flex;align-items:center;gap:10.4px;}
@@ -137,14 +138,14 @@ body.hgl-on .hv-fallback{display:none;}
 .hv-br{bottom:15.6px;right:15.6px;}
 .hv-hud .dot{width:7.8px;height:7.8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-.hv-stat{position:absolute;left:-33.8px;bottom:-33.8px;width:min(364px,74%);background:var(--card);border:1.3px solid var(--line);border-radius:18.2px;padding:23.4px 26px;box-shadow:0 23.4px 65px rgba(23,26,31,.16);}
+.hv-stat{position:absolute;left:-33.8px;top:-33.8px;width:min(364px,74%);background:var(--card);border:1.3px solid var(--line);border-radius:18.2px;padding:23.4px 26px;box-shadow:0 23.4px 65px rgba(23,26,31,.16);}
 .hv-stat b{display:block;font-family:var(--sg);font-weight:700;font-size:44.2px;letter-spacing:-.02em;color:var(--acc);line-height:1;margin-bottom:10.4px;}
 .hv-stat span{display:block;font-family:var(--pm);font-size:13.65px;line-height:1.6;color:var(--mut);}
 @media(max-width:1196px){
   .hero-copy{grid-column:1/-1;}
   .hero-grid{grid-template-columns:1fr;}
   .hero-visual{grid-column:1/-1;margin-top:44.2px;}
-  .hv-stat{left:15.6px;bottom:-26px;width:min(364px,80%);}
+  .hv-stat{left:15.6px;top:-26px;width:min(364px,80%);}
 }
 
 /* ---------- ticker ---------- */
@@ -201,12 +202,12 @@ h2.sec-title{font-family:var(--sg);font-weight:700;font-size:clamp(36.4px,5.46vw
 .chartcap b{color:var(--ink2);font-weight:600;}
 
 /* stats band */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1.3px;border:1.3px solid var(--dline);border-radius:20.8px;overflow:hidden;background:var(--dline);}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3px;border:1.3px solid var(--dline);border-radius:20.8px;overflow:hidden;background:var(--dline);}
 .stat{padding:clamp(28.6px,3.38vw,44.2px) clamp(20.8px,2.6vw,33.8px);background:var(--dark2);}
 .stat b{display:block;font-family:var(--sg);font-weight:700;font-size:clamp(31.2px,3.64vw,41.6px);letter-spacing:-.02em;color:var(--acc);line-height:1.05;margin-bottom:15.6px;}
 .stat span{display:block;font-family:var(--pm);font-size:13.65px;line-height:1.7;letter-spacing:.04em;color:var(--dmut);}
-@media(max-width:1331.2px){.stats{grid-template-columns:repeat(2,1fr);}.stat:last-child{grid-column:1/-1;}}
-@media(max-width:780px){.stats{grid-template-columns:1fr;}.stat:last-child{grid-column:auto;}}
+@media(max-width:1331.2px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){.stats{grid-template-columns:1fr}}
 
 /* cards / panels */
 .panel{border:1.3px solid var(--line);border-radius:18.2px;background:var(--card);padding:clamp(31.2px,3.9vw,49.4px);}
@@ -340,6 +341,11 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 .nav-yt:hover{color:var(--acc);}
 /* mobile hero title fix (2026-12-16): 44px proven-fit size on small phones; 12-col grid collapses to 1 col in the 1196px MQ (gap-sum was the 343px floor) */
 @media(max-width:640px){h1.bigtitle{font-size:44px;}}
+
+/* hero brandline + dual charts (2026-12-16) */
+.brandline{display:flex;flex-wrap:wrap;align-items:center;gap:20.8px;margin-bottom:26px;font-family:var(--sg);font-weight:700;font-size:clamp(24px,2.9vw,36px);letter-spacing:-.02em;color:var(--ink);line-height:1.15;}
+.brandline img{height:52px;width:auto;flex:none;}
+@media(max-width:640px){.brandline img{height:40px;}}
 </style>
 </head>
 <body>
@@ -389,9 +395,9 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="eyebrow rv">Asymmetric Gold Breakout EA · XAUUSD · MetaTrader 5</p>
-        <h1 class="bigtitle rv" style="--d:.06s">GoldBreakout<i>AI</i></h1>
+        <h1 class="brandline rv" style="--d:.06s"><img src="mt5-logo.png" alt="MetaTrader 5"><span>Expert advisor automation</span></h1>
         <p class="valprop rv" style="--d:.18s">Explosive Asymmetric Returns<br><span class="o">Powered by Gold Volatility</span></p>
-        <p class="db rv" style="--d:.24s">GoldBreakout AI is an accelerator built for traders who understand that <strong>life‑changing wealth requires life‑changing volatility</strong>. It hunts multi‑day gold breakouts in both directions, embracing drawdowns as the price of unfettered upside. It doesn't need price to go up it needs gold to <strong>move</strong>. Volatility is the fuel.</p>
+        <p class="db rv" style="--d:.24s">GoldBreakout AI hunts multi‑day gold breakouts in both directions — it doesn't need price to go up, it needs gold to <strong>move</strong>. Drawdowns are the price of unfettered upside. Volatility is the fuel.</p>
         <div class="btnrow rv" style="--d:.3s">
           <a href="#free" class="btn solid magnetic">Try It Free</a>
           <a href="#pricing" class="btn">Get Unlocked</a>
@@ -402,11 +408,11 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
         <div class="hv-panel">
           <div class="hv-fallback" aria-hidden="true"></div>
           <canvas id="heroCurve" aria-label="Illustration of an asymmetric equity curve: grinding climbs, deep drawdowns, monster runs"></canvas>
-          <div class="hv-hud hv-tl"><span class="dot"></span>Equity Path</div>
+          <canvas id="consCurve" aria-label="Illustration of a conservative equity curve: steady upward growth with shallow drawdowns"></canvas>
           <div class="hv-hud hv-tr">XAUUSD · 15m</div>
         </div>
         <div class="hv-stat">
-          <b style="font-size:37.7px;">2x–1000x+</b>
+          <b style="font-size:37.7px;">High Risk mode</b>
           <span>high drawdown, monster runs that transform an account</span>
         </div>
       </div>
@@ -437,12 +443,12 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
     </div>
     <div class="cols-2">
       <div class="rv">
-        <p class="db"><strong>Traditional money management teaches you to protect capital first.</strong> That's great if you already have wealth to protect. But if you're starting from zero, you need a different engine—one that risks a little to capture a lot.</p>
+        <p class="db"><strong>Traditional money management protects wealth you already have.</strong> Starting from zero, you need an engine that risks a little to capture a lot.</p>
         <p class="db">GoldBreakout AI is that engine. It enters on daily breakouts of XAUUSD, executed on the 15‑minute chart, with a deliberate asymmetric risk profile:</p>
       </div>
       <div class="rv" style="--d:.12s">
         <p class="punch">Frequent breakeven / small wins. Rare, violent wins. Rare calculated losses. The result is exponential growth.</p>
-        <p class="db">You will experience drawdown. You will experience losing streaks. You will also, in the right conditions, see account growth that is impossible with traditional money management.</p>
+        <p class="db">You will experience drawdown and losing streaks — and, in the right conditions, explosive growth impossible with traditional money management.</p>
       </div>
     </div>
   </div>
@@ -457,8 +463,8 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
     </div>
     <div class="sticky2">
       <div class="rv">
-        <p class="db">This EA executes a pure asymmetric breakout strategy on gold. It places bets when volatility expands beyond key levels – both long and short.</p>
-        <p class="db">Unlike conventional systems that try to eke out a 55% win rate, GoldBreakoutAI thrives on the mathematical edge of positive skew. Most trades hit breakeven or small targets, but a handful capture 5000+ point moves. That's the asymmetry.</p>
+        <p class="db">Pure asymmetric breakouts on gold — both long and short.</p>
+        <p class="db">Unlike conventional systems that try to eke out a 55% win rate, GoldBreakoutAI thrives on the mathematical edge. Most trades hit breakeven or small targets, but a handful capture 5000+ point moves. That's the asymmetry.</p>
         <p class="db">Every parameter is backed by extensive backtesting.</p>
       </div>
       <div class="sticky-col rv" style="--d:.12s">
@@ -477,11 +483,10 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 <section class="sec dark" style="padding-top:clamp(72.8px,9.1vw,117px);padding-bottom:clamp(72.8px,9.1vw,117px);">
   <div class="wrap">
     <div class="stats rv">
-      <div class="stat"><b data-prefix="~" data-count="85" data-suffix="% Winrate" style="font-size:31.2px;">~85% Winrate</b><span>this system can achieve — in the right regime</span></div>
-      <div class="stat"><b>2x–1000x+</b><span>potential with the right settings — high drawdown, high reward</span></div>
-      <div class="stat"><b data-prefix="~" data-count="10" data-suffix="%">~10%</b><span>per year with just 2–3% drawdown — with the right settings, if you want to go the conservative way</span></div>
+      <div class="stat"><b data-prefix="~" data-count="85" data-suffix="% Winrate" style="font-size:31.2px;">~85% Winrate</b><span>preset and regime dependent</span></div>
+      <div class="stat"><b style="font-size:27px;">High Risk mode</b><span>Very high exponential gains — good for low starting balances to grow fast.</span></div>
+      <div class="stat"><b style="font-size:27px;">Conservative mode</b><span>~10% per year at 2–3% drawdown — with a protection kill switch that stops everything at your defined drawdown % threshold and initial balance.</span></div>
       <div class="stat"><b>24/5</b><span>reliable operation — local machine or VPS, optimised for low latency</span></div>
-      <div class="stat"><b>0</b><span>DLLs, no external dependencies — native .ex5, nothing to install but the file</span></div>
     </div>
   </div>
 </section>
@@ -493,7 +498,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
       <p class="sec-kick"><span class="no">03</span> No Registration · No Expiry</p>
       <h2 class="sec-title"><span class="mask"><span>Free Backtest‑Only Version</span></span></h2>
     </div>
-    <p class="db rv" style="max-width:62ch;margin-bottom:49.4px;">The core engine is completely free and fully functional inside the MT5 Strategy Tester. No live trading. No registration. No expiry.</p>
+    <p class="db rv" style="max-width:62ch;margin-bottom:49.4px;">The core engine — free, fully functional inside the MT5 Strategy Tester. No live trading. No registration. No expiry.</p>
     <div class="free-card rv">
       <div class="fc-l">
         <span class="tag">What's Included</span>
@@ -513,7 +518,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
             <input type="hidden" name="message" value="Please send me the free backtest EA.">
             <button type="submit" class="btn solid wide">Send Request</button>
           </form>
-          <p class="fnote">I will get back to you within 24 hours with the free EA download link in your email.</p>
+          <p class="fnote">Download link within 24 hours.</p>
         </div>
         <p style="text-align:center;"><span class="chip">GoldBreakoutAI_Free.ex5</span></p>
       </div>
@@ -620,12 +625,11 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
     <div class="res-notes">
       <div class="panel rv">
         <span class="tag">About these results</span>
-        <p>These screenshots are for illustration — they are real backtests executed with the system. Different risk% and volume modes were used to experiment and to display what it can do. With the right settings, it can be used to pass prop firm tests — or run as a high-risk, high-reward system.</p>
+        <p>Real backtests, shown for illustration. Different risk% and volume modes were used to show what the system can do — including passing prop firm tests, or running as a high-risk, high-reward system.</p>
       </div>
       <div class="panel rv" style="--d:.12s">
         <span class="tag">Regime &amp; presets</span>
-        <p>The profitable regime started in October 2023. There are currently 2 presets for 2 regimes: <strong>Loose</strong> (strong bullrun) and <strong>Tight</strong> (volatile, both ways). The current optimal preset is <strong>Tight</strong>.</p>
-        <p>The market is cyclical — a strong bullrun will return. As of December 2026, there is still time until energy drops to critical levels for this EA strategy. When the market reaches a low-energy regime (consolidation), avoid it: low-energy conditions require another EA/strategy.</p>
+        <p>Profitable regime since October 2023. Two presets: Loose (strong bullrun) · Tight (volatile, both ways) — <strong>Tight</strong> is currently optimal. Markets are cyclical; a strong bullrun will return. As of December 2026, energy is still above critical levels. In a low-energy consolidation regime, step aside — that needs a different strategy.</p>
       </div>
     </div>
   </div>
@@ -641,7 +645,6 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
     <div class="price-stage">
       <div class="price-side rv">
         <p class="serif-note">The same logic you just backtested for free — released from the Strategy Tester for live trading.</p>
-        <p class="db">The Full version unlocks live trading on any MT5 account (hedging), with full input customization and the Global Variable interface for AI integration.</p>
         <p style="margin-top:26px;"><span class="chip">GoldBreakoutAI_Full.ex5</span>&nbsp; <span class="chip">hedging</span></p>
         <div style="border-left:3.9px solid var(--acc);background:var(--acc-soft);border-radius:0 13px 13px 0;padding:18.2px 23.4px;margin-top:33.8px;">
           <p style="font-family:var(--pm);font-size:12.35px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);margin-bottom:10.4px;">Free vs Full —</p>
@@ -669,7 +672,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
             <label class="consent"><input type="checkbox" name="legal_consent" required><span>I have read and agree to the <a href="#legal">Terms &amp; Conditions, Privacy Policy, and Disclaimer</a>. I acknowledge that by completing the purchase, I will lose my 14‑day right of withdrawal under EU law once the digital product is delivered.</span></label>
             <button type="submit" class="btn solid wide">Send Inquiry</button>
           </form>
-          <p class="fnote">I will get back to you within 24 hours with payment instructions and the unlocked EA.</p>
+          <p class="fnote">Payment instructions + unlocked EA within 24 hours.</p>
         </div>
       </div>
     </div>
@@ -914,12 +917,12 @@ function buildEquityChart(cv,opts){
   var ctx=cv.getContext('2d');
   /* -- drawdown depth: each correction cuts this fraction of its peak (peak-to-trough).
         0.40 = deep drawdowns (current) - set 0.15 for the old gentle shape -- */
-  var DD_DEPTH=0.40;
-  var APEX=[[0.00,0.05],[0.10,0.18],[0.30,0.40],[0.55,0.66],[0.78,0.88],[0.95,1.00]];
+  var DD_DEPTH=opts.dd!=null?opts.dd:0.40;
+  var APEX=opts.apex||[[0.00,0.05],[0.10,0.18],[0.30,0.40],[0.55,0.66],[0.78,0.88],[0.95,1.00]];
   var WP=[[0,APEX[0][1]]],RUNS=[],ltV=APEX[0][1],ltT=0;
   for(var i=1;i<APEX.length;i++){
     var at=APEX[i][0],av=APEX[i][1];
-    if(av-ltV>=0.15)RUNS.push([ltT,at]);
+    if(!opts.noRuns&&av-ltV>=0.15)RUNS.push([ltT,at]);
     WP.push([at,av]);
     if(i<APEX.length-1){
       var tv=av*(1-DD_DEPTH);
@@ -943,7 +946,7 @@ function buildEquityChart(cv,opts){
     var t=i/(N-1);
     var isRun=false;
     for(var r=0;r<RUNS.length;r++){if(t>=RUNS[r][0]&&t<=RUNS[r][1])isRun=true;}
-    var amp=isRun?0.004:0.013;
+    var amp=isRun?0.004:(opts.noise!=null?opts.noise:0.013);
     pts.push({x:t,v:valAt(t)+(rnd(i)-0.5)*amp,run:isRun});
   }
   function size(){
@@ -1035,6 +1038,8 @@ function buildEquityChart(cv,opts){
   },{threshold:0.35}).observe(cv);
 }
 buildEquityChart($('#heroCurve'),{baseline:false,ann:false});
+var CONSERV_APEX=[[0.00,0.05],[0.15,0.18],[0.30,0.32],[0.45,0.46],[0.60,0.60],[0.75,0.74],[0.90,0.87],[1.00,0.98]];
+buildEquityChart($('#consCurve'),{baseline:false,ann:false,dd:0.07,noise:0.004,noRuns:true,apex:CONSERV_APEX});
 buildEquityChart($('#skewCv'),{baseline:true,ann:true,annText:'monster run'});
 
 /* ---------- count-ups ---------- */
