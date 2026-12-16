@@ -129,23 +129,16 @@ h1.bigtitle i{font-style:normal;color:var(--acc);}
 .hero-visual{grid-column:8/13;position:relative;}
 .hv-panel{position:relative;display:flex;flex-direction:column;border:1.3px solid var(--line);border-radius:20.8px;overflow:hidden;aspect-ratio:4/3.6;background:var(--card);box-shadow:0 31.2px 91px rgba(23,26,31,.14);}
 #heroCurve,#consCurve{position:relative;flex:1 1 50%;width:100%;min-height:0;display:block;}
-#consCurve{border-top:1.3px solid var(--line);}
 .hv-fallback{position:absolute;inset:0;background-image:radial-gradient(rgba(23,26,31,.16) 1.3px,transparent 1.3px);background-size:28.6px 28.6px;}
 body.hgl-on .hv-fallback{display:none;}
 .hv-hud{position:absolute;font-family:var(--pm);font-size:11.7px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);background:rgba(251,250,247,.82);backdrop-filter:blur(7.8px);border:1.3px solid var(--line);border-radius:9.1px;padding:7.8px 13px;display:flex;align-items:center;gap:10.4px;}
-.hv-tl{top:15.6px;left:15.6px;}
-.hv-tr{top:15.6px;right:15.6px;}
 .hv-br{bottom:15.6px;right:15.6px;}
 .hv-hud .dot{width:7.8px;height:7.8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
-.hv-stat{position:absolute;left:-33.8px;top:-33.8px;width:min(364px,74%);background:var(--card);border:1.3px solid var(--line);border-radius:18.2px;padding:23.4px 26px;box-shadow:0 23.4px 65px rgba(23,26,31,.16);}
-.hv-stat b{display:block;font-family:var(--sg);font-weight:700;font-size:44.2px;letter-spacing:-.02em;color:var(--acc);line-height:1;margin-bottom:10.4px;}
-.hv-stat span{display:block;font-family:var(--pm);font-size:13.65px;line-height:1.6;color:var(--mut);}
 @media(max-width:1196px){
   .hero-copy{grid-column:1/-1;}
   .hero-grid{grid-template-columns:1fr;}
   .hero-visual{grid-column:1/-1;margin-top:44.2px;}
-  .hv-stat{left:15.6px;top:-26px;width:min(364px,80%);}
 }
 
 /* ---------- ticker ---------- */
@@ -183,6 +176,7 @@ h2.sec-title{font-family:var(--sg);font-weight:700;font-size:clamp(36.4px,5.46vw
 .sec.dark .db{color:var(--dmut);}
 .sec.dark .db strong{color:var(--dtxt);}
 .punch{border-left:3.9px solid var(--acc);background:var(--acc-soft);border-radius:0 13px 13px 0;padding:18.2px 26px;font-style:italic;font-weight:500;font-size:20.8px;line-height:1.6;color:var(--ink);margin:26px 0;max-width:64ch;}
+.sec.dark .punch{background:rgba(255,77,0,.16);color:var(--paper);}
 .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36.4px,6.5vw,93.6px);align-items:start;}
 @media(max-width:1144px){.cols-2{grid-template-columns:1fr;}}
 .hr{height:1.3px;background:var(--line);border:none;margin:39px 0;}
@@ -197,7 +191,6 @@ h2.sec-title{font-family:var(--sg);font-weight:700;font-size:clamp(36.4px,5.46vw
 .chartbox{border:1.3px solid var(--line);border-radius:18.2px;background:var(--card);padding:28.6px 31.2px;box-shadow:0 18.2px 57.2px rgba(23,26,31,.08);}
 .chartlabels{display:flex;justify-content:space-between;gap:15.6px;flex-wrap:wrap;font-family:var(--pm);font-size:12.35px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:18.2px;}
 .chartlabels b{color:var(--acc);font-weight:600;}
-#skewCv{width:100%;height:390px;display:block;}
 .chartcap{font-family:var(--pm);font-size:13.65px;color:var(--mut);line-height:1.7;border-top:1.3px dashed var(--line);margin-top:18.2px;padding-top:15.6px;}
 .chartcap b{color:var(--ink2);font-weight:600;}
 
@@ -323,7 +316,6 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 @keyframes ctaUp{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}
 
 @media(max-width:832px){
-  .hv-stat{position:static;width:auto;margin-top:18.2px;}
   .hero-visual{margin-bottom:13px;}
 }
 
@@ -346,6 +338,18 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 .brandline{display:flex;flex-wrap:wrap;align-items:center;gap:20.8px;margin-bottom:26px;font-family:var(--sg);font-weight:700;font-size:clamp(24px,2.9vw,36px);letter-spacing:-.02em;color:var(--ink);line-height:1.15;}
 .brandline img{height:52px;width:auto;flex:none;}
 @media(max-width:640px){.brandline img{height:40px;}}
+
+/* chart mode labels - plain text, no boxes (2026-12-16) */
+.hv-lbl{position:absolute;font-family:var(--pm);font-size:11.7px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);}
+.mode-hr{top:15.6px;left:15.6px;}
+.mode-cons{top:calc(50% + 15.6px);left:15.6px;}
+.hv-div{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:1.3px;background:var(--line);}
+/* expandable results section (2026-12-16) */
+.res-toggle{display:inline-block;font-family:var(--pm);font-size:14.95px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);background:transparent;border:1.3px solid var(--acc);border-radius:10.4px;padding:14.3px 26px;cursor:pointer;transition:background .2s,color .2s;}
+.res-toggle:hover{background:var(--acc);color:var(--paper);}
+.res-body{margin-top:39px;}
+/* buy card 30% smaller per LK 2026-12-16 */
+.pricecard{zoom:0.7;}
 </style>
 </head>
 <body>
@@ -363,12 +367,11 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
       <span>by Lok · Gold Edition</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#strategy" class="nav-link">Strategy</a>
       <a href="#free" class="nav-link">Free Build</a>
       <a href="#results" class="nav-link">Results</a>
-      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#founder" class="nav-link">Founder</a>
       <a href="#faq" class="nav-link">FAQ &amp; Legal</a>
-      <a href="#pricing" class="btn solid sm" style="padding:14.3px 26px;">Get Unlocked</a>
+      <a href="#pricing" class="btn solid sm" style="padding:14.3px 26px;">Pricing</a>
       <a href="https://www.youtube.com/@lokbreakoutai" target="_blank" rel="noopener" class="nav-yt" aria-label="YouTube — @lokbreakoutai" title="YouTube — @lokbreakoutai"><svg viewBox="0 0 24 24" style="width:27.3px;height:27.3px;" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.58 7.19a2.51 2.51 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42A2.51 2.51 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.51 2.51 0 0 0 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.51 2.51 0 0 0 1.77-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
     </nav>
     <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -376,7 +379,6 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 </header>
 
 <div id="mmenu">
-  <a href="#strategy">Strategy</a>
   <a href="#free">Free Build</a>
   <a href="#founder">Founder</a>
   <a href="#results">Results</a>
@@ -384,7 +386,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
   <a href="#faq">FAQ &amp; Legal</a>
   <a href="#install">Install Guide</a>
   <a href="https://www.youtube.com/@lokbreakoutai" target="_blank" rel="noopener">YouTube</a>
-  <a href="#pricing" class="btn solid wide mm-cta">Get Unlocked — $4,999</a>
+  <a href="#pricing" class="btn solid wide mm-cta">Pricing — $4,999</a>
 </div>
 
 <main>
@@ -400,8 +402,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
         <p class="db rv" style="--d:.24s">GoldBreakout AI hunts multi‑day gold breakouts in both directions — it doesn't need price to go up, it needs gold to <strong>move</strong>. Drawdowns are the price of unfettered upside. Volatility is the fuel.</p>
         <div class="btnrow rv" style="--d:.3s">
           <a href="#free" class="btn solid magnetic">Try It Free</a>
-          <a href="#pricing" class="btn">Get Unlocked</a>
-          <a href="#strategy" class="btn quiet">The Strategy</a>
+          <a href="#pricing" class="btn">Pricing</a>
         </div>
       </div>
       <div class="hero-visual rv" style="--d:.2s">
@@ -409,11 +410,9 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
           <div class="hv-fallback" aria-hidden="true"></div>
           <canvas id="heroCurve" aria-label="Illustration of an asymmetric equity curve: grinding climbs, deep drawdowns, monster runs"></canvas>
           <canvas id="consCurve" aria-label="Illustration of a conservative equity curve: steady upward growth with shallow drawdowns"></canvas>
-          <div class="hv-hud hv-tr">XAUUSD · 15m</div>
-        </div>
-        <div class="hv-stat">
-          <b style="font-size:37.7px;">High Risk mode</b>
-          <span>high drawdown, monster runs that transform an account</span>
+          <div class="hv-lbl mode-hr">High Risk mode</div>
+          <div class="hv-lbl mode-cons">Conservative mode</div>
+          <div class="hv-div"></div>
         </div>
       </div>
     </div>
@@ -434,51 +433,6 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
   </div>
 </div>
 
-<!-- ============ 01 · TL;DR ============ -->
-<section id="strategy" class="sec">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="sec-kick"><span class="no">01</span> Thesis</p>
-      <h2 class="sec-title"><span class="mask"><span>TL;DR – This Is Not a Savings Account</span></span></h2>
-    </div>
-    <div class="cols-2">
-      <div class="rv">
-        <p class="db"><strong>Traditional money management protects wealth you already have.</strong> Starting from zero, you need an engine that risks a little to capture a lot.</p>
-        <p class="db">GoldBreakout AI is that engine. It enters on daily breakouts of XAUUSD, executed on the 15‑minute chart, with a deliberate asymmetric risk profile:</p>
-      </div>
-      <div class="rv" style="--d:.12s">
-        <p class="punch">Frequent breakeven / small wins. Rare, violent wins. Rare calculated losses. The result is exponential growth.</p>
-        <p class="db">You will experience drawdown and losing streaks — and, in the right conditions, explosive growth impossible with traditional money management.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 02 · EDGE (sticky) ============ -->
-<section id="edge" class="sec white">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="sec-kick"><span class="no">02</span> The Edge</p>
-      <h2 class="sec-title"><span class="mask"><span>Asymmetric Trading Strategy XAUUSD</span></span></h2>
-    </div>
-    <div class="sticky2">
-      <div class="rv">
-        <p class="db">Pure asymmetric breakouts on gold — both long and short.</p>
-        <p class="db">Unlike conventional systems that try to eke out a 55% win rate, GoldBreakoutAI thrives on the mathematical edge. Most trades hit breakeven or small targets, but a handful capture 5000+ point moves. That's the asymmetry.</p>
-        <p class="db">Every parameter is backed by extensive backtesting.</p>
-      </div>
-      <div class="sticky-col rv" style="--d:.12s">
-        <div class="chartbox">
-          <p style="font-family:var(--pm);font-size:12.35px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:18.2px;">Equity curve — schematic</p>
-          <div class="chartlabels"><span><b>Grind + drawdowns</b> — the price of the ride</span><span><b>Monster runs</b> — the climbs that carry it</span></div>
-          <canvas id="skewCv" role="img" aria-label="Illustration of an asymmetric equity curve: a grinding upward path with visible drawdowns and sharp monster-run climbs"></canvas>
-          <p class="chartcap"><b>Fig. 02 —</b> Illustration of the described equity path — steep climbs and visible drawdowns — not performance data. Run the free build to verify the real curve yourself.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ STATS BAND (dark) ============ -->
 <section class="sec dark" style="padding-top:clamp(72.8px,9.1vw,117px);padding-bottom:clamp(72.8px,9.1vw,117px);">
   <div class="wrap">
@@ -488,78 +442,19 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
       <div class="stat"><b style="font-size:27px;">Conservative mode</b><span>~10% per year at 2–3% drawdown — with a protection kill switch that stops everything at your defined drawdown % threshold and initial balance.</span></div>
       <div class="stat"><b>24/5</b><span>reliable operation — local machine or VPS, optimised for low latency</span></div>
     </div>
+    <p class="punch rv">Frequent breakeven / small wins. Rare, violent wins. Rare calculated losses. The result is exponential growth.</p>
   </div>
 </section>
 
-<!-- ============ 03 · FREE BUILD ============ -->
-<section id="free" class="sec">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="sec-kick"><span class="no">03</span> No Registration · No Expiry</p>
-      <h2 class="sec-title"><span class="mask"><span>Free Backtest‑Only Version</span></span></h2>
-    </div>
-    <p class="db rv" style="max-width:62ch;margin-bottom:49.4px;">The core engine — free, fully functional inside the MT5 Strategy Tester. No live trading. No registration. No expiry.</p>
-    <div class="free-card rv">
-      <div class="fc-l">
-        <span class="tag">What's Included</span>
-        <ul class="checks">
-          <li>Full breakout logic &amp; trade management</li>
-          <li>Backtesting only – locked to Strategy Tester</li>
-          <li>Default parameters that we use ourselves</li>
-        </ul>
-      </div>
-      <div class="fc-r">
-        <button id="freeBtn" class="btn solid wide magnetic" data-label="Get Free EA via Email" data-form="freeForm">Get Free EA via Email</button>
-        <div id="freeForm" class="formshell">
-          <form action="https://formspree.io/f/mkoebero" method="POST">
-            <p class="fnote" style="margin:0 0 15.6px;font-style:normal;">Enter your email to receive the free backtest-only EA.</p>
-            <input type="email" name="_replyto" placeholder="your@email.com" required class="fld" style="margin-bottom:15.6px;">
-            <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request">
-            <input type="hidden" name="message" value="Please send me the free backtest EA.">
-            <button type="submit" class="btn solid wide">Send Request</button>
-          </form>
-          <p class="fnote">Download link within 24 hours.</p>
-        </div>
-        <p style="text-align:center;"><span class="chip">GoldBreakoutAI_Free.ex5</span></p>
-      </div>
-    </div>
-    <hr class="hr" style="margin:clamp(62.4px,7.8vw,104px) 0;">
-    <div class="cols-2">
-      <div class="rv">
-        <h2 class="sec-title" style="font-size:clamp(31.2px,4.16vw,46.8px);margin-bottom:26px;">Free Gold Breakout Backtest</h2>
-        <p class="db">You don't need a live account or any commitment to test this EA thoroughly.</p>
-      </div>
-      <div class="rv" style="--d:.12s">
-        <p class="db"><button class="linkbtn" data-form-open="freeForm" data-form-btn="freeBtn">Request the free EA</button> and start backtesting in minutes.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 04 · FOUNDER ============ -->
-<section id="founder" class="sec founder">
-  <div class="wrap">
-    <div class="sec-head rv" style="max-width:988px;margin-left:auto;margin-right:auto;text-align:center;">
-      <p class="sec-kick" style="justify-content:center;"><span class="no">04</span> Founder</p>
-      <h2 class="sec-title"><span class="mask"><span>A Personal Note from the Founder</span></span></h2>
-    </div>
-    <div class="letter rv" id="letterBox">
-      <p class="db">My nickname is Lok, I'm from a country where jobs don't pay well. The system pushes bright, hard‑working people to emigrate. I stayed. I believe financial markets—approached with mathematical rigor—can be a solution for this.</p>
-      <p class="db">This EA was built out of necessity. I needed a capital weapon that could generate asymmetric returns: risking small to capture large. I can't afford to win 51% of the time by tiny percentages. I need the big runners – the 5,000, 10,000, 20,000, ‑point surges, <strong>up or down</strong>.</p>
-      <p class="db">I sell this EA to accelerate my own capital growth and to fund my next AI creation. When you buy it, you're not just buying a tool—you're betting on a creator who is still climbing, just like you. A website without marketing is just a dead zone so I will be marketing myself and my creations on Youtube and Social Media. Stay tuned.</p>
-      <span class="sig">— Lok</span><div class="clearfix"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 05 · RESULTS (dark) ============ -->
+<!-- ============ RESULTS (dark - expandable, moved below stats band 2026-12-16) ============ -->
 <section id="results" class="sec dark">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-kick"><span class="no">05</span> Evidence</p>
+      <p class="sec-kick">Evidence</p>
       <h2 class="sec-title"><span class="mask"><span>Real Backtest Results</span></span></h2>
-      <p class="db" style="margin-top:23.4px;">Default parameters on XAUUSD. Notice the equity paths below.</p>
     </div>
+    <button class="res-toggle" type="button" aria-expanded="false" aria-controls="resBody">Show the backtests</button>
+    <div class="res-body" id="resBody" hidden>
     <div class="figs">
       <figure class="figw rv">
         <a href="https://github.com/loktari/goldbreakout/blob/main/backtest1.png?raw=true" target="_blank" rel="noopener">
@@ -632,15 +527,79 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
         <p>Profitable regime since October 2023. Two presets: Loose (strong bullrun) · Tight (volatile, both ways) — <strong>Tight</strong> is currently optimal. Markets are cyclical; a strong bullrun will return. As of December 2026, energy is still above critical levels. In a low-energy consolidation regime, step aside — that needs a different strategy.</p>
       </div>
     </div>
+    </div>
   </div>
 </section>
+
+<script>
+(function(){
+  var b=document.querySelector('.res-toggle'),body=document.getElementById('resBody');
+  if(!b||!body)return;
+  b.addEventListener('click',function(){
+    var open=body.hasAttribute('hidden');
+    if(open){body.removeAttribute('hidden');}else{body.setAttribute('hidden','');}
+    b.setAttribute('aria-expanded',open?'true':'false');
+    b.textContent=open?'Hide the backtests':'Show the backtests';
+    if(open){body.querySelectorAll('.rv').forEach(function(e){e.classList.add('visible');});}
+  });
+})();
+</script>
+
+<!-- ============ 03 · FREE BUILD ============ -->
+<section id="free" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="sec-title"><span class="mask"><span>Free Backtest‑Only Version</span></span></h2>
+    </div>
+    <p class="db rv" style="max-width:62ch;margin-bottom:49.4px;">The core engine — free, fully functional inside the MT5 Strategy Tester. No live trading. No registration. No expiry.</p>
+    <div class="free-card rv">
+      <div class="fc-l">
+        <span class="tag">What's Included</span>
+        <ul class="checks">
+          <li>Full breakout logic &amp; trade management</li>
+          <li>Backtesting only – locked to Strategy Tester</li>
+          <li>Default parameters that we use ourselves</li>
+        </ul>
+      </div>
+      <div class="fc-r">
+        <button id="freeBtn" class="btn solid wide magnetic" data-label="Get Free EA via Email" data-form="freeForm">Get Free EA via Email</button>
+        <div id="freeForm" class="formshell">
+          <form action="https://formspree.io/f/mkoebero" method="POST">
+            <p class="fnote" style="margin:0 0 15.6px;font-style:normal;">Enter your email to receive the free backtest-only EA.</p>
+            <input type="email" name="_replyto" placeholder="your@email.com" required class="fld" style="margin-bottom:15.6px;">
+            <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request">
+            <input type="hidden" name="message" value="Please send me the free backtest EA.">
+            <button type="submit" class="btn solid wide">Send Request</button>
+          </form>
+          <p class="fnote">Download link within 24 hours.</p>
+        </div>
+        <p style="text-align:center;"><span class="chip">GoldBreakoutAI_Free.ex5</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · FOUNDER ============ -->
+<section id="founder" class="sec founder">
+  <div class="wrap">
+    <div class="sec-head rv" style="max-width:988px;margin-left:auto;margin-right:auto;text-align:center;">
+      <p class="sec-kick" style="justify-content:center;">Founder</p>
+      <h2 class="sec-title"><span class="mask"><span>A Personal Note from the Founder</span></span></h2>
+    </div>
+    <div class="letter rv" id="letterBox">
+      <p class="db">My nickname is Lok, I'm from a country where jobs don't pay well. The system pushes bright, hard‑working people to emigrate. I stayed. I have 16 years of experience trading all kinds of financial markets. I believe financial markets—approached with mathematical rigor—can be a solution for this.</p>
+      <p class="db">This EA was built out of necessity. I needed a capital weapon that could generate asymmetric returns: risking small to capture large. I can't afford to win 51% of the time by tiny percentages. I need the big runners – the 5,000, 10,000, 20,000, ‑point surges, <strong>up or down</strong>.</p>
+      <p class="db">I sell this EA to accelerate my own capital growth and to fund my next AI creation. When you buy it, you're not just buying a tool—you're betting on a creator who is still climbing, just like you. A website without marketing is just a dead zone so I will be marketing myself and my creations on Youtube and Social Media. Stay tuned.</p>
+      <span class="sig">— Lok</span><div class="clearfix"></div>
+    </div>
+  </div>
+</section>
+
 
 <!-- ============ 06 · PRICING ============ -->
 <section id="pricing" class="sec">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-kick"><span class="no">06</span> License</p>
-      <h2 class="sec-title"><span class="mask"><span>Get the Unlocked Accelerator</span></span></h2>
     </div>
     <div class="price-stage">
       <div class="price-side rv">
@@ -683,7 +642,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 <section id="faq" class="sec white">
   <div class="wrap" style="max-width:1170px;">
     <div class="sec-head rv">
-      <p class="sec-kick"><span class="no">07</span> Support</p>
+      <p class="sec-kick">Support</p>
       <h2 class="sec-title"><span class="mask"><span>Frequently Asked Questions</span></span></h2>
     </div>
     <div class="accw rv">
@@ -707,7 +666,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 <section id="legal" class="sec">
   <div class="wrap" style="max-width:1170px;">
     <div class="sec-head rv">
-      <p class="sec-kick"><span class="no">08</span> Compliance</p>
+      <p class="sec-kick">Compliance</p>
       <h2 class="sec-title"><span class="mask"><span>Legal &amp; Compliance</span></span></h2>
     </div>
     <div class="accw rv">
@@ -747,7 +706,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 <section id="install" class="sec white">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="sec-kick"><span class="no">09</span> Setup</p>
+      <p class="sec-kick">Setup</p>
       <h2 class="sec-title"><span class="mask"><span>Install Guide</span></span></h2>
     </div>
     <div class="cols-2">
@@ -1040,7 +999,6 @@ function buildEquityChart(cv,opts){
 buildEquityChart($('#heroCurve'),{baseline:false,ann:false});
 var CONSERV_APEX=[[0.00,0.05],[0.15,0.18],[0.30,0.32],[0.45,0.46],[0.60,0.60],[0.75,0.74],[0.90,0.87],[1.00,0.98]];
 buildEquityChart($('#consCurve'),{baseline:false,ann:false,dd:0.07,noise:0.004,noRuns:true,apex:CONSERV_APEX});
-buildEquityChart($('#skewCv'),{baseline:true,ann:true,annText:'monster run'});
 
 /* ---------- count-ups ---------- */
 $$('[data-count]').forEach(function(el){
