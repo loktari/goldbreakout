@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="favicon-180.png">
+  <link rel="apple-touch-icon" href="favicon-180.png">
 <title>GoldBreakoutAI by Lok - Asymmetric Gold Breakout EA for MT5</title>
 <meta name="description" content="GoldBreakoutAI is an asymmetric breakout EA for XAUUSD. Free backtest version + Full version for live trading. Built for exponential growth from small accounts.">
 <meta name="robots" content="index, follow">
@@ -12,8 +15,19 @@
 <meta property="og:description" content="GoldBreakoutAI is an asymmetric breakout EA for XAUUSD.">
 <meta property="og:url" content="https://loktari.github.io/goldbreakout/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://loktari.github.io/goldbreakout/logo.jpg">
+<meta property="og:image" content="https://loktari.github.io/goldbreakout/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="GoldBreakoutAI - asymmetric gold breakout EA for MetaTrader 5">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GoldBreakoutAI by Lok - Asymmetric Gold Breakout EA for MT5">
+  <meta name="twitter:description" content="GoldBreakoutAI is an asymmetric breakout EA for XAUUSD. Free backtest version + Full version for live trading. Built for exponential growth from small accounts.">
+  <meta name="twitter:image" content="https://loktari.github.io/goldbreakout/og-card.jpg">
+  <meta name="twitter:image:width" content="1200">
+  <meta name="twitter:image:height" content="630">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GoldBreakoutAI","applicationCategory":"FinanceApplication","operatingSystem":"MetaTrader 5","description":"Asymmetric gold breakout Expert Advisor for XAUUSD.","offers":{"@type":"Offer","price":"4999","priceCurrency":"USD"},"author":{"@type":"Person","name":"Lok"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the free version backtest‑only?", "acceptedAnswer": {"@type": "Answer", "text": "So you can thoroughly evaluate the strategy with zero risk. The free EA is identical to the paid one in logic, but hard‑coded to refuse live orders. You can test every scenario in the MT5 Strategy Tester before deciding to upgrade."}}, {"@type": "Question", "name": "Can I run the free EA on a demo account?", "acceptedAnswer": {"@type": "Answer", "text": "No – the free version will not trade on any live chart, demo or real. It is designed exclusively for the Strategy Tester."}}, {"@type": "Question", "name": "What's the difference between Free and Full?", "acceptedAnswer": {"@type": "Answer", "text": "The free version has the full breakout logic but is restricted to backtesting; only the regime preset and risk sizing are adjustable. The Full version is a one-time purchase that unlocks live trading, full input customization, and the Global Variable interface for AI integration."}}, {"@type": "Question", "name": "Can I use my own AI agent?", "acceptedAnswer": {"@type": "Answer", "text": "Yes – with the Full version, the EA exposes a real‑time parameter bridge via Global Variables. You (or your AI) can push new values for trailing stop, breakeven, offset, etc. Full documentation is provided after purchase."}}, {"@type": "Question", "name": "What is your refund policy?", "acceptedAnswer": {"@type": "Answer", "text": "All sales are final. Please test the free version thoroughly in the Strategy Tester before upgrading."}}, {"@type": "Question", "name": "Is support included with the Full version?", "acceptedAnswer": {"@type": "Answer", "text": "The Full version is a one-time purchase and includes complete documentation. Ongoing support and advice — installation help, configuration guidance, troubleshooting — are available as a separate paid subscription. Contact me through the website for current terms."}}]}</script>
 <!-- Google tag (gtag.js) - COOKIELESS MODE -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5TNJQ2NKN"></script>
 <script>
@@ -25,7 +39,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    GOLDBREAKOUT AI — v3 "SIGNAL"
@@ -95,8 +109,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 20.8px);position:relative;}
 .btn:hover{transform:translateY(-2.6px);box-shadow:0 13px 31.2px rgba(23,26,31,.16);}
 .btn.solid{background:var(--acc);border-color:var(--acc);color:#fff;}
 .btn.solid:hover{background:var(--acc-d);border-color:var(--acc-d);box-shadow:0 15.6px 36.4px rgba(255,77,0,.32);}
-.btn.quiet{border-color:var(--line);color:var(--mut);}
-.btn.quiet:hover{color:var(--ink);border-color:var(--ink);}
+
 .btn.wide{width:100%;}
 .btn.sm{padding:13px 23.4px;font-size:13.65px;}
 #burger{display:none;background:none;border:1.3px solid var(--line);border-radius:11.7px;width:54.6px;height:54.6px;flex-direction:column;gap:6.5px;align-items:center;justify-content:center;}
@@ -116,11 +129,9 @@ section{scroll-margin-top:calc(var(--nav-h) + 20.8px);position:relative;}
 #home{padding:calc(var(--nav-h) + clamp(52px,9.1vh,109.2px)) 0 clamp(62.4px,9.1vh,104px);position:relative;overflow:hidden;}
 .hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(31.2px,5.2vw,72.8px);align-items:center;}
 .hero-copy{grid-column:1/7;}
-.eyebrow{font-family:var(--pm);font-size:13.65px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:15.6px;margin-bottom:28.6px;}
-.eyebrow::before{content:'';width:39px;height:2.6px;background:var(--acc);flex:none;}
-h1.bigtitle{font-family:var(--sg);font-weight:700;font-size:clamp(57.2px,8.32vw,101.4px);letter-spacing:-.035em;line-height:.98;margin-bottom:18.2px;}
-h1.bigtitle i{font-style:normal;color:var(--acc);}
-.bigsub{font-family:var(--ps);font-style:italic;font-size:clamp(20.8px,2.34vw,26px);color:var(--mut);margin-bottom:36.4px;}
+
+
+
 .valprop{font-family:var(--sg);font-weight:600;font-size:clamp(22.1px,2.47vw,27.3px);letter-spacing:-.01em;line-height:1.45;margin-bottom:26px;}
 .valprop .o{color:var(--acc);}
 .hero-copy .db{max-width:56ch;}
@@ -130,11 +141,7 @@ h1.bigtitle i{font-style:normal;color:var(--acc);}
 .hv-panel{position:relative;display:flex;flex-direction:column;border:1.3px solid var(--line);border-radius:20.8px;overflow:hidden;aspect-ratio:4/3.6;background:var(--card);box-shadow:0 31.2px 91px rgba(23,26,31,.14);}
 #heroCurve,#consCurve{position:relative;flex:1 1 50%;width:100%;min-height:0;display:block;}
 .hv-fallback{position:absolute;inset:0;background-image:radial-gradient(rgba(23,26,31,.16) 1.3px,transparent 1.3px);background-size:28.6px 28.6px;}
-body.hgl-on .hv-fallback{display:none;}
-.hv-hud{position:absolute;font-family:var(--pm);font-size:11.7px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);background:rgba(251,250,247,.82);backdrop-filter:blur(7.8px);border:1.3px solid var(--line);border-radius:9.1px;padding:7.8px 13px;display:flex;align-items:center;gap:10.4px;}
-.hv-br{bottom:15.6px;right:15.6px;}
-.hv-hud .dot{width:7.8px;height:7.8px;border-radius:50%;background:var(--acc);animation:pulse 1.8s infinite;}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
 @media(max-width:1196px){
   .hero-copy{grid-column:1/-1;}
   .hero-grid{grid-template-columns:1fr;}
@@ -158,7 +165,6 @@ body.hgl-on .hv-fallback{display:none;}
 #results{border-top:2.6px solid var(--acc);}
 .sec-head{margin-bottom:clamp(44.2px,6.5vw,72.8px);max-width:1066px;}
 .sec-kick{display:flex;align-items:center;gap:18.2px;font-family:var(--pm);font-size:13.65px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:23.4px;}
-.sec-kick .no{border:1.3px solid var(--acc);border-radius:7.8px;padding:3.9px 10.4px;font-size:13px;}
 .sec-kick::after{content:'';flex:1;height:1.3px;background:var(--line);}
 .sec.dark .sec-kick::after{background:var(--dline);}
 h2.sec-title{font-family:var(--sg);font-weight:700;font-size:clamp(36.4px,5.46vw,62.4px);letter-spacing:-.025em;line-height:1.08;text-wrap:balance;}
@@ -183,16 +189,8 @@ h2.sec-title{font-family:var(--sg);font-weight:700;font-size:clamp(36.4px,5.46vw
 .sec.dark .hr{background:var(--dline);}
 
 /* sticky two-col (edge section) */
-.sticky2{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(36.4px,6.5vw,93.6px);align-items:start;}
-.sticky2 .sticky-col{position:sticky;top:calc(var(--nav-h) + 39px);}
-@media(max-width:1144px){.sticky2{grid-template-columns:1fr;}.sticky2 .sticky-col{position:static;}}
 
 /* chart box */
-.chartbox{border:1.3px solid var(--line);border-radius:18.2px;background:var(--card);padding:28.6px 31.2px;box-shadow:0 18.2px 57.2px rgba(23,26,31,.08);}
-.chartlabels{display:flex;justify-content:space-between;gap:15.6px;flex-wrap:wrap;font-family:var(--pm);font-size:12.35px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:18.2px;}
-.chartlabels b{color:var(--acc);font-weight:600;}
-.chartcap{font-family:var(--pm);font-size:13.65px;color:var(--mut);line-height:1.7;border-top:1.3px dashed var(--line);margin-top:18.2px;padding-top:15.6px;}
-.chartcap b{color:var(--ink2);font-weight:600;}
 
 /* stats band */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3px;border:1.3px solid var(--dline);border-radius:20.8px;overflow:hidden;background:var(--dline);}
@@ -216,8 +214,6 @@ h2.sec-title{font-family:var(--sg);font-weight:700;font-size:clamp(36.4px,5.46vw
 .checks li{display:flex;gap:15.6px;align-items:baseline;padding:10.4px 0;font-size:18.85px;color:var(--ink2);}
 .checks li::before{content:'✓';color:var(--ok);font-weight:700;font-family:var(--pm);flex:none;}
 .chip{display:inline-block;font-family:var(--pm);font-size:14.3px;color:var(--ink2);background:var(--paper);border:1.3px solid var(--line);border-radius:7.8px;padding:6.5px 14.3px;}
-.linkbtn{background:none;border:none;color:var(--acc);text-decoration:underline;text-underline-offset:5.2px;font-size:inherit;padding:0;font-family:inherit;cursor:pointer;}
-.linkbtn:hover{color:var(--acc-d);}
 
 /* free card */
 .free-card{display:grid;grid-template-columns:1.05fr 1fr;border:1.3px solid var(--line);border-radius:20.8px;overflow:hidden;background:var(--card);box-shadow:0 26px 78px rgba(23,26,31,.09);}
@@ -332,7 +328,6 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
 .nav-yt{display:flex;align-items:center;justify-content:center;color:var(--ink2);transition:color .2s;flex:none;}
 .nav-yt:hover{color:var(--acc);}
 /* mobile hero title fix (2026-12-16): 44px proven-fit size on small phones; 12-col grid collapses to 1 col in the 1196px MQ (gap-sum was the 343px floor) */
-@media(max-width:640px){h1.bigtitle{font-size:44px;}}
 
 /* hero brandline + dual charts (2026-12-16) */
 .brandline{display:flex;flex-wrap:wrap;align-items:center;gap:20.8px;margin-bottom:26px;font-family:var(--sg);font-weight:700;font-size:clamp(24px,2.9vw,36px);letter-spacing:-.02em;color:var(--ink);line-height:1.15;}
@@ -374,7 +369,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
       <a href="#pricing" class="btn solid sm" style="padding:14.3px 26px;">Pricing</a>
       <a href="https://www.youtube.com/@lokbreakoutai" target="_blank" rel="noopener" class="nav-yt" aria-label="YouTube — @lokbreakoutai" title="YouTube — @lokbreakoutai"><svg viewBox="0 0 24 24" style="width:27.3px;height:27.3px;" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.58 7.19a2.51 2.51 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42A2.51 2.51 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.51 2.51 0 0 0 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.51 2.51 0 0 0 1.77-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
     </nav>
-    <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <button type="button" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
 
@@ -396,8 +391,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow rv">Asymmetric Gold Breakout EA · XAUUSD · MetaTrader 5</p>
-        <h1 class="brandline rv" style="--d:.06s"><img src="mt5-logo.png" alt="MetaTrader 5"><span>Expert advisor automation</span></h1>
+        <h1 class="brandline rv" style="--d:.06s"><img src="mt5-logo.png" alt="MetaTrader 5"><span>Expert advisor</span></h1>
         <p class="valprop rv" style="--d:.18s">Explosive Asymmetric Returns<br><span class="o">Powered by Gold Volatility</span></p>
         <p class="db rv" style="--d:.24s">GoldBreakout AI hunts multi‑day gold breakouts in both directions — it doesn't need price to go up, it needs gold to <strong>move</strong>. Drawdowns are the price of unfettered upside. Volatility is the fuel.</p>
         <div class="btnrow rv" style="--d:.3s">
@@ -428,7 +422,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
     <span><b>Both directions</b> — long &amp; short</span>
     <span>Free backtest-only build</span>
     <span><b>The Gold Edition</b> — $4,999</span>
-    <span>Rare, violent wins</span>
+    <span>Violent wins</span>
     <span>XAUUSD · MT5 · .ex5 native</span>
   </div>
 </div>
@@ -442,7 +436,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
       <div class="stat"><b style="font-size:27px;">Conservative mode</b><span>~10% per year at 2–3% drawdown — with a protection kill switch that stops everything at your defined drawdown % threshold and initial balance.</span></div>
       <div class="stat"><b>24/5</b><span>reliable operation — local machine or VPS, optimised for low latency</span></div>
     </div>
-    <p class="punch rv">Frequent breakeven / small wins. Rare, violent wins. Rare calculated losses. The result is exponential growth.</p>
+    <p class="punch rv">Frequent breakeven / small wins. Violent wins. Rare calculated losses. The result is exponential growth.</p>
   </div>
 </section>
 
@@ -562,11 +556,11 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
         </ul>
       </div>
       <div class="fc-r">
-        <button id="freeBtn" class="btn solid wide magnetic" data-label="Get Free EA via Email" data-form="freeForm">Get Free EA via Email</button>
+        <button type="button" id="freeBtn" class="btn solid wide magnetic" data-label="Get Free EA via Email" data-form="freeForm">Get Free EA via Email</button>
         <div id="freeForm" class="formshell">
           <form action="https://formspree.io/f/mkoebero" method="POST">
             <p class="fnote" style="margin:0 0 15.6px;font-style:normal;">Enter your email to receive the free backtest-only EA.</p>
-            <input type="email" name="_replyto" placeholder="your@email.com" required class="fld" style="margin-bottom:15.6px;">
+            <input type="email" name="_replyto" placeholder="your@email.com" aria-label="Your email address" required class="fld" style="margin-bottom:15.6px;">
             <input type="hidden" name="_subject" value="GoldBreakout AI Free EA Request">
             <input type="hidden" name="message" value="Please send me the free backtest EA.">
             <button type="submit" class="btn solid wide">Send Request</button>
@@ -595,7 +589,6 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
   </div>
 </section>
 
-
 <!-- ============ 06 · PRICING ============ -->
 <section id="pricing" class="sec">
   <div class="wrap">
@@ -621,10 +614,10 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
           <li>Complete documentation included</li>
         </ul>
         <p class="fine">One-time purchase — no recurring fees. Ongoing support &amp; advice: optional paid subscription.</p>
-        <button id="buyBtn" class="btn solid wide magnetic" data-label="Buy Now – $4,999 USDC" data-form="buyForm">Buy Now – $4,999 USDC</button>
+        <button type="button" id="buyBtn" class="btn solid wide magnetic" data-label="Buy Now – $4,999 USDC" data-form="buyForm">Buy Now – $4,999 USDC</button>
         <div id="buyForm" class="formshell">
           <form action="https://formspree.io/f/mkoebero" method="POST">
-            <input type="email" name="_replyto" placeholder="Your email address" required class="fld" style="margin-bottom:15.6px;">
+            <input type="email" name="_replyto" placeholder="Your email address" aria-label="Your email address" required class="fld" style="margin-bottom:15.6px;">
             <textarea name="message" rows="3" placeholder="Your message or questions..." required class="fld" style="margin-bottom:5.2px;"></textarea>
             <input type="hidden" name="_subject" value="GoldBreakout AI Purchase Inquiry">
             <label class="consent"><input type="checkbox" name="legal_consent" required><span>I have read and agree to the <a href="#legal">Terms &amp; Conditions, Privacy Policy, and Disclaimer</a>. I acknowledge that by completing the purchase, I will lose my 14‑day right of withdrawal under EU law once the digital product is delivered.</span></label>
@@ -645,17 +638,17 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
       <h2 class="sec-title"><span class="mask"><span>Frequently Asked Questions</span></span></h2>
     </div>
     <div class="accw rv">
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.01</span><span class="qq">Why is the free version backtest‑only?</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">Q.01</span><span class="qq">Why is the free version backtest‑only?</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin"><p>So you can thoroughly evaluate the strategy with zero risk. The free EA is identical to the paid one in logic, but hard‑coded to refuse live orders. You can test every scenario in the MT5 Strategy Tester before deciding to upgrade.</p></div></div></div>
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.02</span><span class="qq">Can I run the free EA on a demo account?</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">Q.02</span><span class="qq">Can I run the free EA on a demo account?</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin"><p>No – the free version will not trade on any live chart, demo or real. It is designed exclusively for the Strategy Tester.</p></div></div></div>
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.03</span><span class="qq">What's the difference between Free and Full?</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">Q.03</span><span class="qq">What's the difference between Free and Full?</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin"><p>The free version has the full breakout logic but is restricted to backtesting; only the regime preset and risk sizing are adjustable. The Full version is a one-time purchase that unlocks live trading, full input customization, and the Global Variable interface for AI integration.</p></div></div></div>
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.04</span><span class="qq">Can I use my own AI agent?</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">Q.04</span><span class="qq">Can I use my own AI agent?</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin"><p>Yes – with the Full version, the EA exposes a real‑time parameter bridge via Global Variables. You (or your AI) can push new values for trailing stop, breakeven, offset, etc. Full documentation is provided after purchase.</p></div></div></div>
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.05</span><span class="qq">What is your refund policy?</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">Q.05</span><span class="qq">What is your refund policy?</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin"><p>All sales are final. Please test the free version thoroughly in the Strategy Tester before upgrading.</p></div></div></div>
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">Q.06</span><span class="qq">Is support included with the Full version?</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">Q.06</span><span class="qq">Is support included with the Full version?</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin"><p>The Full version is a one-time purchase and includes complete documentation. Ongoing support and advice — installation help, configuration guidance, troubleshooting — are available as a separate paid subscription. Contact me through the website for current terms.</p></div></div></div>
     </div>
   </div>
@@ -669,7 +662,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
       <h2 class="sec-title"><span class="mask"><span>Legal &amp; Compliance</span></span></h2>
     </div>
     <div class="accw rv">
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">A</span><span class="qq">Disclaimer</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">A</span><span class="qq">Disclaimer</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin">
           <p><strong>GoldBreakout AI is a software tool, not an investment advisor.</strong></p>
           <p>The content on this website is for informational purposes only and does not constitute financial, investment, tax, or legal advice. No representation is being made that any account will or is likely to achieve profits or losses similar to those discussed or shown in backtests. <strong>Past performance is not indicative of future results.</strong></p>
@@ -677,7 +670,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
           <p>GoldBreakout AI is provided "as‑is" without any warranty of any kind, either express or implied, including but not limited to the implied warranties of merchantability or fitness for a particular purpose. The developer assumes no responsibility or liability for any trading losses, data inaccuracies, or any other damages arising from the use of this software. You assume full responsibility for all trading decisions and outcomes.</p>
           <p>The "Free Backtest‑Only Version" is strictly limited to the Strategy Tester and will not execute live trades.</p>
         </div></div></div>
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">B</span><span class="qq">Privacy Policy</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">B</span><span class="qq">Privacy Policy</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin">
           <p>GoldBreakout AI ("we," "us," "our") is committed to protecting your privacy. This Privacy Policy explains how we handle the personal information you provide through our website.</p>
           <p><strong>Data Collection:</strong> When you submit the contact form on our "Buy Now" page, we collect your email address and any message you choose to send. This data is transmitted via <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a> (a third‑party service) and forwarded to us.</p>
@@ -687,7 +680,7 @@ footer{background:var(--dark);color:var(--dmut);padding:clamp(62.4px,9.1vw,104px
           <p><strong>Consent:</strong> By submitting the contact form and checking the consent box, you agree to the collection and processing of your data as described in this policy.</p>
           <p>We do not sell, share, or rent your personal information to anyone else.</p>
         </div></div></div>
-      <div class="ai"><button class="ah" aria-expanded="false"><span class="qn">C</span><span class="qq">Terms and Conditions</span><span class="pm2" aria-hidden="true"></span></button>
+      <div class="ai"><button type="button" class="ah" aria-expanded="false"><span class="qn">C</span><span class="qq">Terms and Conditions</span><span class="pm2" aria-hidden="true"></span></button>
         <div class="ab"><div><div class="abin">
           <p>By downloading, purchasing, or using GoldBreakout AI (the "Software"), you agree to be bound by these Terms and Conditions. If you do not agree, do not use the Software.</p>
           <p><strong>License:</strong> Upon purchase, you are granted a non‑exclusive, non‑transferable, lifetime license to use the Software on one personal trading account (or unlimited accounts, depending on the product you purchased). You may not sublicense, resell, lease, or redistribute the Software without prior written permission.</p>
